@@ -72,7 +72,8 @@ def calcular_comissao(vendido: float, meta: float) -> tuple[float, float, float]
     return comissao_base, bonus_meta, comissao_base + bonus_meta
 
 
-def carregar_dados_firebase() -> tuple[pd.DataFrame, pd.DataFrame, bool]:
+def carregar_dados_firebase() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, list[str]], bool]:
+    folgas_por_mes: dict[str, list[str]] = {}
     try:
         resp_v = requests.get(f"{FIREBASE_URL}/vendas.json", timeout=10)
         resp_v.raise_for_status()
@@ -97,6 +98,14 @@ def carregar_dados_firebase() -> tuple[pd.DataFrame, pd.DataFrame, bool]:
                 timeout=10,
             ).raise_for_status()
             dados_m = METAS_INICIAIS_2026
+
+        resp_f = requests.get(f"{FIREBASE_URL}/folgas.json", timeout=10)
+        resp_f.raise_for_status()
+        dados_f = resp_f.json()
+        if isinstance(dados_f, dict):
+            for ym, lista_datas in dados_f.items():
+                if isinstance(lista_datas, list):
+                    folgas_por_mes[str(ym)] = sorted(list({str(d) for d in lista_datas}))
 
         lista_v = []
         for reg_id, item in dados_v.items():
@@ -132,7 +141,7 @@ def carregar_dados_firebase() -> tuple[pd.DataFrame, pd.DataFrame, bool]:
         df_v["ano_mes"] = df_v["data"].dt.strftime("%Y-%m")
         df_v["data_str"] = df_v["data"].dt.strftime("%Y-%m-%d")
 
-        return df_v, df_m, True
+        return df_v, df_m, folgas_por_mes, True
 
     except Exception as erro:
         st.error(f"Erro ao conectar com o Firebase: {erro}")
@@ -141,7 +150,13 @@ def carregar_dados_firebase() -> tuple[pd.DataFrame, pd.DataFrame, bool]:
         df_v["ano_mes"] = df_v["data"].dt.strftime("%Y-%m")
         df_v["data_str"] = df_v["data"].dt.strftime("%Y-%m-%d")
         df_m = pd.DataFrame([{"id": k, **v} for k, v in METAS_INICIAIS_2026.items()])
-        return df_v, df_m, False
+        return df_v, df_m, folgas_por_mes, False
+
+
+def salvar_folgas_firebase(ano_mes: str, datas_str: list[str]) -> bool:
+    ordenadas = sorted(list({str(d) for d in datas_str}))
+    resp = requests.put(f"{FIREBASE_URL}/folgas/{ano_mes}.json", json=ordenadas, timeout=10)
+    return resp.status_code == 200
 
 
 def registrar_venda_rapida(usuario: str, valor: float) -> bool:
