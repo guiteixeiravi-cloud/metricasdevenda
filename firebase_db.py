@@ -8,9 +8,9 @@ FUSO_BR = timezone(timedelta(hours=-3))
 
 USUARIOS = {
     "guiadm": {
-        "senha": "programacaoteste",
+        "senha": "gui123",
         "nome": "Guilherme",
-        "label": "Usuário 1 — Guilherme (guiadm)",
+        "label": "Guilherme (guiadm)",
         "perfil": "admin",
     },
     "samarete": {
