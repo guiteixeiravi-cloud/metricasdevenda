@@ -16,6 +16,7 @@ from firebase_db import (
     excluir_venda_firebase,
     formatar_brl,
     registrar_venda_rapida,
+    salvar_folgas_firebase,
     salvar_meta_firebase,
 )
 from styles import aplicar_estilo_avancado
@@ -34,37 +35,21 @@ def proximo_ano_mes(ano: int, mes: int) -> str:
     return f"{ano:04d}-{mes + 1:02d}"
 
 
-def calcular_calendario_comercial(ano: int, mes: int, hoje: date) -> tuple[int, int, int, str]:
+def calcular_calendario_comercial(
+    ano: int, mes: int, hoje: date, datas_sem_expediente_str: list[str]
+) -> tuple[int, int, int, str]:
     """
-    Calcula dias úteis (Seg–Sáb, sem domingos):
-    - Desconta automaticamente 1 sábado de folga em todos os meses.
-    - Em dezembro, desconta adicionalmente: 1 folga, feriados de Natal e Ano Novo,
-      dias 26 e 31, e +1 dia fechado para inauguração.
+    Calcula dias úteis (Seg–Sáb, sem domingos) descontando os dias marcados
+    no calendário de dias sem expediente.
     """
     num_dias = calendar.monthrange(ano, mes)[1]
     todas_datas = [date(ano, mes, d) for d in range(1, num_dias + 1)]
-    dias_uteis = [d for d in todas_datas if d.weekday() < 6]
+    bloqueadas = set(datas_sem_expediente_str)
 
-    sabados_uteis = [d for d in dias_uteis if d.weekday() == 5]
-    if sabados_uteis:
-        dias_uteis.remove(sabados_uteis[0])
-
-    if mes == 12:
-        datas_fechamento_dez = {
-            date(ano, 12, 25),  # Natal
-            date(ano, 12, 26),  # Dia 26
-            date(ano, 12, 31),  # Dia 31
-        }
-        dias_uteis = [d for d in dias_uteis if d not in datas_fechamento_dez]
-        # 1 folga extra + 1 dia fechado para inauguração (e 01/01 caso seja dia útil no mês)
-        extras_dez = 2
-        if len(dias_uteis) >= extras_dez:
-            dias_uteis = dias_uteis[:-extras_dez]
-        else:
-            dias_uteis = []
-        nota_regra = "Seg–Sáb (-1 sáb. folga; Dez: -folga, 25, 26, 31 e inauguração)"
-    else:
-        nota_regra = "Seg–Sáb (-1 sábado de folga/mês)"
+    dias_uteis = [
+        d for d in todas_datas
+        if d.weekday() < 6 and d.strftime("%Y-%m-%d") not in bloqueadas
+    ]
 
     total_uteis = len(dias_uteis)
     ym_sel = f"{ano:04d}-{mes:02d}"
@@ -80,6 +65,11 @@ def calcular_calendario_comercial(ano: int, mes: int, hoje: date) -> tuple[int, 
         passados = max(1, len([d for d in dias_uteis if d <= hoje]))
         restantes = len([d for d in dias_uteis if d >= hoje])
 
+    qtd_bloqueadas = len([
+        d for d in todas_datas
+        if d.weekday() < 6 and d.strftime("%Y-%m-%d") in bloqueadas
+    ])
+    nota_regra = f"Seg–Sáb ({qtd_bloqueadas} dia(s) sem expediente descontado(s))"
     return total_uteis, passados, restantes, nota_regra
 
 
@@ -150,9 +140,8 @@ def app_principal():
     dias_semana_pt = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado", "Domingo"]
     nome_dia_hoje = dias_semana_pt[hoje_date.weekday()]
 
-    df_v, df_m, conectado_firebase = carregar_dados_firebase()
+    df_v, df_m, folgas_por_mes, conectado_firebase = carregar_dados_firebase()
 
-    # Disponibiliza apenas os meses existentes + mês atual + mês seguinte imediato
     meses_base = set(df_m["ano_mes"].tolist() + df_v["ano_mes"].tolist())
     meses_base.add(mes_atual_str)
     meses_base.add(mes_seguinte_str)
@@ -202,6 +191,57 @@ def app_principal():
             format_func=lambda ym: f"{NOMES_MESES.get(ym.split('-')[1], ym)}/{ym.split('-')[0]}",
         )
 
+        ano_sel, mes_sel_num = map(int, mes_selecionado.split("-"))
+        ultimo_dia_mes = calendar.monthrange(ano_sel, mes_sel_num)[1]
+        data_min_mes = date(ano_sel, mes_sel_num, 1)
+        data_max_mes = date(ano_sel, mes_sel_num, ultimo_dia_mes)
+
+        data_default_cal = (
+            hoje_date
+            if (hoje_date.year == ano_sel and hoje_date.month == mes_sel_num)
+            else data_min_mes
+        )
+
+        st.divider()
+        st.markdown("### 📅 Dias Sem Expediente")
+        st.caption(f"Escolha a data em **{mes_selecionado}**:")
+
+        dia_escolhido = st.date_input(
+            "Calendário sem expediente",
+            value=data_default_cal,
+            min_value=data_min_mes,
+            max_value=data_max_mes,
+            key=f"cal_folga_{mes_selecionado}",
+            label_visibility="collapsed",
+        )
+
+        folgas_atuais_mes = folgas_por_mes.get(mes_selecionado, [])
+        dia_escolhido_str = dia_escolhido.strftime("%Y-%m-%d")
+
+        col_add_f, col_rem_f = st.columns(2)
+        with col_add_f:
+            if st.button("➕ Bloquear", use_container_width=True, key="btn_add_folga"):
+                if dia_escolhido_str not in folgas_atuais_mes:
+                    novas_folgas = sorted(folgas_atuais_mes + [dia_escolhido_str])
+                    if salvar_folgas_firebase(mes_selecionado, novas_folgas):
+                        st.toast(f"Dia {dia_escolhido.strftime('%d/%m')} bloqueado.")
+                        st.rerun()
+        with col_rem_f:
+            if st.button("✖️ Liberar", use_container_width=True, key="btn_rem_folga"):
+                if dia_escolhido_str in folgas_atuais_mes:
+                    novas_folgas = [d for d in folgas_atuais_mes if d != dia_escolhido_str]
+                    if salvar_folgas_firebase(mes_selecionado, novas_folgas):
+                        st.toast(f"Dia {dia_escolhido.strftime('%d/%m')} liberado.")
+                        st.rerun()
+
+        if folgas_atuais_mes:
+            datas_formatadas = ", ".join(
+                sorted([f"{d.split('-')[2]}/{d.split('-')[1]}" for d in folgas_atuais_mes])
+            )
+            st.caption(f"Sem expediente ({len(folgas_atuais_mes)}): **{datas_formatadas}**")
+        else:
+            st.caption("Nenhum dia sem expediente marcado.")
+
         st.divider()
         if st.button("🚪 Sair", use_container_width=True):
             del st.session_state["usuario_logado"]
@@ -218,9 +258,8 @@ def app_principal():
         df_m_filtrado = df_m[df_m["usuario"] == filtro_usuario].copy()
         nome_visao = USUARIOS[filtro_usuario]["nome"]
 
-    ano_sel, mes_sel_num = map(int, mes_selecionado.split("-"))
     dias_uteis_mes, dias_uteis_passados, dias_uteis_restantes, nota_regra = calcular_calendario_comercial(
-        ano_sel, mes_sel_num, hoje_date
+        ano_sel, mes_sel_num, hoje_date, folgas_atuais_mes
     )
 
     col_ban_esq, col_ban_dir = st.columns([1.45, 1], vertical_alignment="center")
