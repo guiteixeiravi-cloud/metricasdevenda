@@ -13,6 +13,7 @@ from firebase_db import (
     agora_brasil,
     calcular_comissao,
     carregar_dados_firebase,
+    editar_venda_firebase,
     excluir_venda_firebase,
     formatar_brl,
     registrar_venda_rapida,
@@ -89,6 +90,9 @@ if "usuario_logado" not in st.session_state:
     if "user" in params and params["user"] in USUARIOS:
         st.session_state["usuario_logado"] = params["user"]
 
+if "editando_venda_id" not in st.session_state:
+    st.session_state["editando_venda_id"] = None
+
 
 def tela_login():
     st.markdown("<br>", unsafe_allow_html=True)
@@ -132,7 +136,6 @@ def app_principal():
 
     agora = agora_brasil()
     hoje_date = agora.date()
-    hoje_str = agora.strftime("%Y-%m-%d")
     hoje_br = agora.strftime("%d/%m/%Y")
     mes_atual_str = agora.strftime("%Y-%m")
     mes_seguinte_str = proximo_ano_mes(hoje_date.year, hoje_date.month)
@@ -202,6 +205,22 @@ def app_principal():
             else data_min_mes
         )
 
+        # Seletor do dia gerenciado (permite alterar para dias anteriores)
+        st.divider()
+        st.markdown("### 📆 Dia em Gerenciamento")
+        dia_gerenciado = st.date_input(
+            "Dia em gerenciamento",
+            value=data_default_cal,
+            min_value=date(2026, 1, 1),
+            max_value=hoje_date,
+            key="dia_gerenciado_input",
+            label_visibility="collapsed",
+        )
+        dia_ger_str = dia_gerenciado.strftime("%Y-%m-%d")
+        dia_ger_br = dia_gerenciado.strftime("%d/%m/%Y")
+        nome_dia_ger = dias_semana_pt[dia_gerenciado.weekday()]
+
+        # Calendário no canto esquerdo para configurar dias sem expediente
         st.divider()
         st.markdown("### 📅 Dias Sem Expediente")
         st.caption(f"Escolha a data em **{mes_selecionado}**:")
@@ -275,11 +294,11 @@ def app_principal():
                 f"""
                 <div class="top-banner" style="margin-bottom:0;">
                     <div>
-                        <span class="badge-live">{status_badge} • {nome_dia_hoje}, {hoje_br}</span>
+                        <span class="badge-live">{status_badge} • Hoje: {nome_dia_hoje}, {hoje_br}</span>
                         <span class="badge-workdays">🗓️ {dias_uteis_passados}/{dias_uteis_mes} dias úteis ({dias_uteis_restantes} restantes)</span>
                     </div>
                     <div class="welcome-title">👋 Bem vindo, {info_user['nome']}</div>
-                    <div class="welcome-sub">Visão: <b>{nome_visao}</b> • Período: <b>{mes_selecionado}</b> • {nota_regra}</div>
+                    <div class="welcome-sub">Visão: <b>{nome_visao}</b> • Dia Gerenciado: <b>{dia_ger_br}</b> • {nota_regra}</div>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -288,9 +307,9 @@ def app_principal():
     with col_ban_dir:
         st.markdown('<div class="quick-add-box">', unsafe_allow_html=True)
         st.markdown(
-            """
+            f"""
             <div style="font-size:0.86rem; font-weight:800; color:#f8fafc; margin-bottom:6px;">
-                ⚡ Lançamento Rápido de Hoje (Apenas Valor)
+                ⚡ Lançamento em {dia_ger_br} (Apenas Valor)
             </div>
             """,
             unsafe_allow_html=True,
@@ -310,8 +329,8 @@ def app_principal():
 
             if enviado:
                 if valor_rapido and valor_rapido > 0:
-                    if registrar_venda_rapida(login, float(valor_rapido)):
-                        st.toast(f"✅ Venda de {formatar_brl(float(valor_rapido))} registrada!", icon="🚀")
+                    if registrar_venda_rapida(login, float(valor_rapido), data_ref=dia_ger_str):
+                        st.toast(f"✅ Venda de {formatar_brl(float(valor_rapido))} em {dia_ger_br} registrada!", icon="🚀")
                         st.rerun()
                     else:
                         st.error("Erro ao salvar no Firebase.")
@@ -321,10 +340,10 @@ def app_principal():
 
     st.markdown("<br>", unsafe_allow_html=True)
 
-    df_hoje = df_v_filtrado[df_v_filtrado["data_str"] == hoje_str].copy()
-    total_hoje = df_hoje["valor"].sum() if not df_hoje.empty else 0.0
-    qtd_hoje = len(df_hoje)
-    ticket_hoje = (total_hoje / qtd_hoje) if qtd_hoje > 0 else 0.0
+    df_dia_ger = df_v_filtrado[df_v_filtrado["data_str"] == dia_ger_str].copy()
+    total_dia_ger = df_dia_ger["valor"].sum() if not df_dia_ger.empty else 0.0
+    qtd_dia_ger = len(df_dia_ger)
+    ticket_dia_ger = (total_dia_ger / qtd_dia_ger) if qtd_dia_ger > 0 else 0.0
 
     vendido_mes = df_v_filtrado[df_v_filtrado["ano_mes"] == mes_selecionado]["valor"].sum()
     meta_mes = df_m_filtrado[df_m_filtrado["ano_mes"] == mes_selecionado]["meta"].sum()
@@ -344,10 +363,10 @@ def app_principal():
         if mes_selecionado == mes_atual_str
         else vendido_mes
     )
-    pct_hoje_vs_meta_dia = (
-        (total_hoje / ritmo_necessario * 100)
+    pct_dia_vs_meta_dia = (
+        (total_dia_ger / ritmo_necessario * 100)
         if ritmo_necessario > 0
-        else (100.0 if total_hoje > 0 else 0.0)
+        else (100.0 if total_dia_ger > 0 else 0.0)
     )
 
     total_ano_2026 = df_v_filtrado["valor"].sum()
@@ -359,7 +378,7 @@ def app_principal():
         _, _, c_item = calcular_comissao(v_item, m_item)
         comissao_ano_2026 += c_item
 
-    st.markdown(f'<div class="section-header">🔥 Operação de Hoje ({nome_dia_hoje}, {hoje_br})</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="section-header">🔥 Operação do Dia — {nome_dia_ger}, {dia_ger_br}</div>', unsafe_allow_html=True)
 
     col_hoje_kpis, col_hoje_lista = st.columns([1.2, 1.3], gap="medium")
 
@@ -369,9 +388,9 @@ def app_principal():
             st.markdown(
                 f"""
                 <div class="kpi-card kpi-accent-green">
-                    <div class="kpi-label">Vendido Hoje</div>
-                    <div class="kpi-value">{formatar_brl(total_hoje)}</div>
-                    <div class="kpi-delta"><span class="delta-pos">{qtd_hoje} entrada(s)</span> hoje • Ticket: {formatar_brl(ticket_hoje)}</div>
+                    <div class="kpi-label">Vendido em {dia_ger_br}</div>
+                    <div class="kpi-value">{formatar_brl(total_dia_ger)}</div>
+                    <div class="kpi-delta"><span class="delta-pos">{qtd_dia_ger} entrada(s)</span> • Ticket: {formatar_brl(ticket_dia_ger)}</div>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -427,13 +446,13 @@ def app_principal():
                 unsafe_allow_html=True,
             )
 
-        larg_dia = min(pct_hoje_vs_meta_dia, 100.0)
+        larg_dia = min(pct_dia_vs_meta_dia, 100.0)
         st.markdown(
             f"""
             <div class="prog-container">
                 <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:#cbd5e1;">
-                    <span>🎯 <b>Termômetro de Hoje</b> (Vendido Hoje vs. Meta Diária Útil)</span>
-                    <span class="delta-pos">{pct_hoje_vs_meta_dia:.1f}%</span>
+                    <span>🎯 <b>Termômetro do Dia ({dia_ger_br})</b> vs. Meta Diária Útil</span>
+                    <span class="delta-pos">{pct_dia_vs_meta_dia:.1f}%</span>
                 </div>
                 <div class="prog-wrap">
                     <div class="prog-fill-day" style="width: {larg_dia:.1f}%;"></div>
@@ -445,22 +464,23 @@ def app_principal():
 
     with col_hoje_lista:
         st.markdown(
-            """
+            f"""
             <div style="background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 16px 18px; height: 100%;">
                 <div style="font-size:0.88rem; font-weight:800; color:#f1f5f9; margin-bottom:10px;">
-                    🧾 Entradas Registradas Hoje
+                    🧾 Entradas Registradas em {dia_ger_br}
                 </div>
             """,
             unsafe_allow_html=True,
         )
-        if df_hoje.empty:
-            st.info("Nenhuma venda registrada hoje ainda. Digite apenas o valor lá no topo para somar a primeira!")
+        if df_dia_ger.empty:
+            st.info(f"Nenhuma venda registrada em {dia_ger_br}. Digite apenas o valor lá no topo para lançar.")
         else:
-            df_hoje_ord = df_hoje.iloc[::-1].copy()
-            for _, row in df_hoje_ord.iterrows():
+            df_dia_ord = df_dia_ger.iloc[::-1].copy()
+            for _, row in df_dia_ord.iterrows():
                 vend_nome = USUARIOS.get(row["usuario"], {}).get("nome", row["usuario"])
                 hora_txt = row.get("hora", "--:--")
-                c_item_info, c_item_del = st.columns([0.86, 0.14], vertical_alignment="center")
+                reg_id = row["id"]
+                c_item_info, c_item_edit, c_item_del = st.columns([0.74, 0.13, 0.13], vertical_alignment="center")
                 with c_item_info:
                     st.markdown(
                         f"""
@@ -473,10 +493,43 @@ def app_principal():
                         """,
                         unsafe_allow_html=True,
                     )
+                with c_item_edit:
+                    if st.button("✏️", key=f"edit_dia_{reg_id}", help="Editar valor desta entrada"):
+                        st.session_state["editando_venda_id"] = (
+                            None if st.session_state.get("editando_venda_id") == reg_id else reg_id
+                        )
+                        st.rerun()
                 with c_item_del:
-                    if st.button("🗑️", key=f"del_hoje_{row['id']}", help="Apagar este lançamento"):
-                        if excluir_venda_firebase(row["id"]):
+                    if st.button("🗑️", key=f"del_dia_{reg_id}", help="Apagar este lançamento"):
+                        if excluir_venda_firebase(reg_id):
+                            if st.session_state.get("editando_venda_id") == reg_id:
+                                st.session_state["editando_venda_id"] = None
                             st.toast("Lançamento removido.")
+                            st.rerun()
+
+                if st.session_state.get("editando_venda_id") == reg_id:
+                    with st.form(f"form_edit_venda_{reg_id}"):
+                        c_nv, c_ok, c_cc = st.columns([1.4, 0.6, 0.6], vertical_alignment="bottom")
+                        novo_val = c_nv.number_input(
+                            "Novo valor (R$)",
+                            min_value=0.0,
+                            value=float(row["valor"]),
+                            step=50.0,
+                            format="%.2f",
+                            key=f"input_edit_val_{reg_id}",
+                        )
+                        salvar_ed = c_ok.form_submit_button("💾 Salvar", use_container_width=True)
+                        cancel_ed = c_cc.form_submit_button("✖", use_container_width=True)
+
+                        if salvar_ed:
+                            if editar_venda_firebase(reg_id, float(novo_val)):
+                                st.session_state["editando_venda_id"] = None
+                                st.toast("Valor atualizado!", icon="✅")
+                                st.rerun()
+                            else:
+                                st.error("Erro ao atualizar valor.")
+                        if cancel_ed:
+                            st.session_state["editando_venda_id"] = None
                             st.rerun()
 
         st.markdown("</div>", unsafe_allow_html=True)
