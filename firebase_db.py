@@ -159,16 +159,32 @@ def salvar_folgas_firebase(ano_mes: str, datas_str: list[str]) -> bool:
     return resp.status_code == 200
 
 
-def registrar_venda_rapida(usuario: str, valor: float) -> bool:
+def registrar_venda_rapida(usuario: str, valor: float, data_ref: str | None = None) -> bool:
     agora = agora_brasil()
+    data_lancamento = data_ref if data_ref else agora.strftime("%Y-%m-%d")
+    obs_texto = (
+        f"Lançamento ({agora.strftime('%H:%M')})"
+        if data_lancamento == agora.strftime("%Y-%m-%d")
+        else f"Lançamento retroativo ({data_lancamento})"
+    )
     payload = {
-        "data": agora.strftime("%Y-%m-%d"),
+        "data": data_lancamento,
         "hora": agora.strftime("%H:%M"),
         "usuario": usuario,
         "valor": float(valor),
-        "observacao": f"Venda rápida ({agora.strftime('%H:%M')})",
+        "observacao": obs_texto,
     }
     resp = requests.post(f"{FIREBASE_URL}/vendas.json", json=payload, timeout=10)
+    return resp.status_code == 200
+
+
+def editar_venda_firebase(reg_id: str, novo_valor: float) -> bool:
+    agora = agora_brasil()
+    payload = {
+        "valor": float(novo_valor),
+        "observacao": f"Editado às {agora.strftime('%H:%M')}",
+    }
+    resp = requests.patch(f"{FIREBASE_URL}/vendas/{reg_id}.json", json=payload, timeout=10)
     return resp.status_code == 200
 
 
