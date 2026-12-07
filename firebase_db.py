@@ -1,10 +1,12 @@
 from datetime import datetime, timedelta, timezone
+import json
+import os
+import uuid
 import pandas as pd
-import requests
 import streamlit as st
 
-FIREBASE_URL = "https://loguii-default-rtdb.firebaseio.com/sistema_vendas_2026"
 FUSO_BR = timezone(timedelta(hours=-3))
+CAMINHO_JSON = "loguii-default-rtdb-export.json"
 
 USUARIOS = {
     "guiadm": {
@@ -72,91 +74,90 @@ def calcular_comissao(vendido: float, meta: float) -> tuple[float, float, float]
     return comissao_base, bonus_meta, comissao_base + bonus_meta
 
 
-def carregar_dados_firebase() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, list[str]], bool]:
-    folgas_por_mes: dict[str, list[str]] = {}
+def _ler_json() -> dict:
+    if os.path.exists(CAMINHO_JSON):
+        try:
+            with open(CAMINHO_JSON, "r", encoding="utf-8") as f:
+                dados = json.load(f)
+            if isinstance(dados, dict):
+                if "sistema_vendas_2026" in dados and isinstance(dados["sistema_vendas_2026"], dict):
+                    return dados["sistema_vendas_2026"]
+                return dados
+        except Exception:
+            pass
+    return {
+        "vendas": dict(HISTORICO_2026_USUARIO_1),
+        "metas": dict(METAS_INICIAIS_2026),
+        "folgas": {},
+    }
+
+
+def _salvar_json(dados: dict) -> bool:
     try:
-        resp_v = requests.get(f"{FIREBASE_URL}/vendas.json", timeout=10)
-        resp_v.raise_for_status()
-        dados_v = resp_v.json()
+        with open(CAMINHO_JSON, "w", encoding="utf-8") as f:
+            json.dump(dados, f, ensure_ascii=False, indent=2)
+        return True
+    except Exception:
+        return False
 
-        if not dados_v:
-            requests.put(
-                f"{FIREBASE_URL}/vendas.json",
-                json=HISTORICO_2026_USUARIO_1,
-                timeout=10,
-            ).raise_for_status()
-            dados_v = HISTORICO_2026_USUARIO_1
 
-        resp_m = requests.get(f"{FIREBASE_URL}/metas.json", timeout=10)
-        resp_m.raise_for_status()
-        dados_m = resp_m.json()
+def carregar_dados_firebase() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, list[str]], bool]:
+    base = _ler_json()
+    dados_v = base.get("vendas") if isinstance(base.get("vendas"), dict) else dict(HISTORICO_2026_USUARIO_1)
+    dados_m = base.get("metas") if isinstance(base.get("metas"), dict) else dict(METAS_INICIAIS_2026)
+    dados_f = base.get("folgas") if isinstance(base.get("folgas"), dict) else {}
 
-        if not dados_m:
-            requests.put(
-                f"{FIREBASE_URL}/metas.json",
-                json=METAS_INICIAIS_2026,
-                timeout=10,
-            ).raise_for_status()
-            dados_m = METAS_INICIAIS_2026
+    folgas_por_mes: dict[str, list[str]] = {}
+    for ym, lista_datas in dados_f.items():
+        if isinstance(lista_datas, list):
+            folgas_por_mes[str(ym)] = sorted(list({str(d) for d in lista_datas}))
 
-        resp_f = requests.get(f"{FIREBASE_URL}/folgas.json", timeout=10)
-        resp_f.raise_for_status()
-        dados_f = resp_f.json()
-        if isinstance(dados_f, dict):
-            for ym, lista_datas in dados_f.items():
-                if isinstance(lista_datas, list):
-                    folgas_por_mes[str(ym)] = sorted(list({str(d) for d in lista_datas}))
+    lista_v = []
+    for reg_id, item in dados_v.items():
+        if isinstance(item, dict):
+            lista_v.append(
+                {
+                    "id": reg_id,
+                    "data": item.get("data"),
+                    "hora": item.get("hora", "--:--"),
+                    "usuario": item.get("usuario", "guiadm"),
+                    "valor": float(item.get("valor", 0.0)),
+                    "observacao": item.get("observacao", "Venda diária"),
+                }
+            )
 
-        lista_v = []
-        for reg_id, item in dados_v.items():
-            if isinstance(item, dict):
-                lista_v.append(
-                    {
-                        "id": reg_id,
-                        "data": item.get("data"),
-                        "hora": item.get("hora", "--:--"),
-                        "usuario": item.get("usuario", "guiadm"),
-                        "valor": float(item.get("valor", 0.0)),
-                        "observacao": item.get("observacao", "Venda diária"),
-                    }
-                )
+    lista_m = []
+    for reg_id, item in dados_m.items():
+        if isinstance(item, dict):
+            lista_m.append(
+                {
+                    "id": reg_id,
+                    "ano_mes": item.get("ano_mes"),
+                    "usuario": item.get("usuario", "guiadm"),
+                    "meta": float(item.get("meta", 0.0)),
+                }
+            )
 
-        lista_m = []
-        for reg_id, item in dados_m.items():
-            if isinstance(item, dict):
-                lista_m.append(
-                    {
-                        "id": reg_id,
-                        "ano_mes": item.get("ano_mes"),
-                        "usuario": item.get("usuario", "guiadm"),
-                        "meta": float(item.get("meta", 0.0)),
-                    }
-                )
+    df_v = pd.DataFrame(lista_v)
+    df_m = pd.DataFrame(lista_m)
 
-        df_v = pd.DataFrame(lista_v)
-        df_m = pd.DataFrame(lista_m)
-
+    if not df_v.empty:
         df_v["data"] = pd.to_datetime(df_v["data"])
         df_v = df_v[df_v["data"].dt.year >= 2026].copy()
         df_v["ano_mes"] = df_v["data"].dt.strftime("%Y-%m")
         df_v["data_str"] = df_v["data"].dt.strftime("%Y-%m-%d")
+    else:
+        df_v = pd.DataFrame(columns=["id", "data", "hora", "usuario", "valor", "observacao", "ano_mes", "data_str"])
 
-        return df_v, df_m, folgas_por_mes, True
-
-    except Exception as erro:
-        st.error(f"Erro ao conectar com o Firebase: {erro}")
-        df_v = pd.DataFrame([{"id": k, **v} for k, v in HISTORICO_2026_USUARIO_1.items()])
-        df_v["data"] = pd.to_datetime(df_v["data"])
-        df_v["ano_mes"] = df_v["data"].dt.strftime("%Y-%m")
-        df_v["data_str"] = df_v["data"].dt.strftime("%Y-%m-%d")
-        df_m = pd.DataFrame([{"id": k, **v} for k, v in METAS_INICIAIS_2026.items()])
-        return df_v, df_m, folgas_por_mes, False
+    return df_v, df_m, folgas_por_mes, True
 
 
 def salvar_folgas_firebase(ano_mes: str, datas_str: list[str]) -> bool:
-    ordenadas = sorted(list({str(d) for d in datas_str}))
-    resp = requests.put(f"{FIREBASE_URL}/folgas/{ano_mes}.json", json=ordenadas, timeout=10)
-    return resp.status_code == 200
+    base = _ler_json()
+    folgas = base.get("folgas") if isinstance(base.get("folgas"), dict) else {}
+    folgas[ano_mes] = sorted(list({str(d) for d in datas_str}))
+    base["folgas"] = folgas
+    return _salvar_json(base)
 
 
 def registrar_venda_rapida(usuario: str, valor: float, data_ref: str | None = None) -> bool:
@@ -167,38 +168,50 @@ def registrar_venda_rapida(usuario: str, valor: float, data_ref: str | None = No
         if data_lancamento == agora.strftime("%Y-%m-%d")
         else f"Lançamento retroativo ({data_lancamento})"
     )
-    payload = {
+    reg_id = f"venda_{agora.strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:6]}"
+    base = _ler_json()
+    vendas = base.get("vendas") if isinstance(base.get("vendas"), dict) else {}
+    vendas[reg_id] = {
         "data": data_lancamento,
         "hora": agora.strftime("%H:%M"),
         "usuario": usuario,
         "valor": float(valor),
         "observacao": obs_texto,
     }
-    resp = requests.post(f"{FIREBASE_URL}/vendas.json", json=payload, timeout=10)
-    return resp.status_code == 200
+    base["vendas"] = vendas
+    return _salvar_json(base)
 
 
 def editar_venda_firebase(reg_id: str, novo_valor: float) -> bool:
     agora = agora_brasil()
-    payload = {
-        "valor": float(novo_valor),
-        "observacao": f"Editado às {agora.strftime('%H:%M')}",
-    }
-    resp = requests.patch(f"{FIREBASE_URL}/vendas/{reg_id}.json", json=payload, timeout=10)
-    return resp.status_code == 200
+    base = _ler_json()
+    vendas = base.get("vendas") if isinstance(base.get("vendas"), dict) else {}
+    if reg_id in vendas and isinstance(vendas[reg_id], dict):
+        vendas[reg_id]["valor"] = float(novo_valor)
+        vendas[reg_id]["observacao"] = f"Editado às {agora.strftime('%H:%M')}"
+        base["vendas"] = vendas
+        return _salvar_json(base)
+    return False
 
 
 def excluir_venda_firebase(reg_id: str) -> bool:
-    resp = requests.delete(f"{FIREBASE_URL}/vendas/{reg_id}.json", timeout=10)
-    return resp.status_code == 200
+    base = _ler_json()
+    vendas = base.get("vendas") if isinstance(base.get("vendas"), dict) else {}
+    if reg_id in vendas:
+        del vendas[reg_id]
+        base["vendas"] = vendas
+        return _salvar_json(base)
+    return False
 
 
 def salvar_meta_firebase(ano_mes: str, usuario: str, meta: float) -> bool:
     chave = f"{ano_mes}_{usuario}"
-    payload = {
+    base = _ler_json()
+    metas = base.get("metas") if isinstance(base.get("metas"), dict) else {}
+    metas[chave] = {
         "ano_mes": ano_mes,
         "usuario": usuario,
         "meta": float(meta),
     }
-    resp = requests.put(f"{FIREBASE_URL}/metas/{chave}.json", json=payload, timeout=10)
-    return resp.status_code == 200
+    base["metas"] = metas
+    return _salvar_json(base)
