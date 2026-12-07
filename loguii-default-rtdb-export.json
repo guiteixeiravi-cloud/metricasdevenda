@@ -2886,6 +2886,13 @@
       "usuario": "guiadm",
       "valor": 194.7,
       "observacao": "Lançamento (14:42)"
+    },
+    "venda_20261207_144305_decdf8": {
+      "data": "2026-12-07",
+      "hora": "14:43",
+      "usuario": "guiadm",
+      "valor": 194.7,
+      "observacao": "Lançamento (14:43)"
     }
   }
 }
