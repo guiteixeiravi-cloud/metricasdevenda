@@ -2928,6 +2928,13 @@
       "usuario": "guiadm",
       "valor": 388.6,
       "observacao": "Editado às 14:44"
+    },
+    "venda_20261207_144421_6da3fe": {
+      "data": "2026-12-07",
+      "hora": "14:44",
+      "usuario": "guiadm",
+      "valor": 149.0,
+      "observacao": "Lançamento (14:44)"
     }
   }
 }
