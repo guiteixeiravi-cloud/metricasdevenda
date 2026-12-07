@@ -2788,6 +2788,13 @@
       "usuario": "guiadm",
       "valor": 611.0,
       "observacao": "Lançamento retroativo (2026-12-05)"
+    },
+    "venda_20261207_144117_7c0969": {
+      "data": "2026-12-05",
+      "hora": "14:41",
+      "usuario": "guiadm",
+      "valor": 117.3,
+      "observacao": "Lançamento retroativo (2026-12-05)"
     }
   }
 }
