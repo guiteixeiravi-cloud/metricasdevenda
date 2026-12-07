@@ -1,0 +1,2832 @@
+{
+  "historico": [
+    {
+      "data_formatada": "16/11/2026 14:27",
+      "entregas": [
+        {
+          "cliente": "GUILHERME TEIXEIRA VIEIRA",
+          "endereco": "RUA PROFESSORA HERUNDINA CASTRO ALVES, 2580",
+          "horario": "",
+          "itens": [
+            "1476 - COPOS (COPAZA) WHISKY NO1 250 ML C.50 UND"
+          ],
+          "lat": -20.5385302,
+          "lon": -47.385937,
+          "pedido_num": "629302",
+          "status": "rota",
+          "status_entrega": "Entregue",
+          "uid": "bd_9694_1794320094.0125616",
+          "urgente": false
+        },
+        {
+          "cliente": "SEBASTIAO SERGIO DE ANDRADE",
+          "endereco": "RUA COUTO MAGALHAES, 770",
+          "horario": "",
+          "itens": [
+            "1473 - COPOS (RIOPLASTIC) 550ML C.50 UNIDADES",
+            "1468 - SACO CANELA (50X80-015) C.16 UN SANFONADO",
+            "1458 - BANDEJA ALUMINIO WYDA 750 ML C.100 UNIDADE"
+          ],
+          "lat": -20.5460353,
+          "lon": -47.4066341,
+          "pedido_num": "628992",
+          "status": "rota",
+          "status_entrega": "Entregue",
+          "uid": "bd_3746_1794320019.9677",
+          "urgente": false
+        }
+      ],
+      "link_maps": "https://www.google.com/maps/dir/?api=1&origin=Rua+Doutor+Ivom+Rodrigues+Pereira,+5078,+Franca,+SP&destination=Rua+Doutor+Ivom+Rodrigues+Pereira,+5078,+Franca,+SP&waypoints=RUA+PROFESSORA+HERUNDINA+CASTRO+ALVES,+2580,+Franca,+SP|RUA+COUTO+MAGALHAES,+770,+Franca,+SP",
+      "link_rastreamento": "",
+      "motorista": "Não informado",
+      "timestamp": 1794839265.1362226,
+      "veiculo": "Moto 1"
+    }
+  ],
+  "sistema_vendas_2026": {
+    "folgas": {
+      "2026-12": [
+        "2026-12-05",
+        "2026-12-08",
+        "2026-12-15",
+        "2026-12-18",
+        "2026-12-22",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-29",
+        "2026-12-31"
+      ]
+    },
+    "metas": {
+      "2026-01_guiadm": {
+        "ano_mes": "2026-01",
+        "meta": 110000,
+        "usuario": "guiadm"
+      },
+      "2026-02_guiadm": {
+        "ano_mes": "2026-02",
+        "meta": 100000,
+        "usuario": "guiadm"
+      },
+      "2026-03_guiadm": {
+        "ano_mes": "2026-03",
+        "meta": 105000,
+        "usuario": "guiadm"
+      },
+      "2026-04_guiadm": {
+        "ano_mes": "2026-04",
+        "meta": 105000,
+        "usuario": "guiadm"
+      },
+      "2026-05_guiadm": {
+        "ano_mes": "2026-05",
+        "meta": 120000,
+        "usuario": "guiadm"
+      },
+      "2026-06_guiadm": {
+        "ano_mes": "2026-06",
+        "meta": 125000,
+        "usuario": "guiadm"
+      },
+      "2026-07_guiadm": {
+        "ano_mes": "2026-07",
+        "meta": 130000,
+        "usuario": "guiadm"
+      },
+      "2026-08_guiadm": {
+        "ano_mes": "2026-08",
+        "meta": 140000,
+        "usuario": "guiadm"
+      },
+      "2026-09_guiadm": {
+        "ano_mes": "2026-09",
+        "meta": 150000,
+        "usuario": "guiadm"
+      },
+      "2026-10_guiadm": {
+        "ano_mes": "2026-10",
+        "meta": 150000,
+        "usuario": "guiadm"
+      },
+      "2026-11_guiadm": {
+        "ano_mes": "2026-11",
+        "meta": 150000,
+        "usuario": "guiadm"
+      },
+      "2026-11_samarete": {
+        "ano_mes": "2026-11",
+        "meta": 150000,
+        "usuario": "samarete"
+      },
+      "2026-12_guiadm": {
+        "ano_mes": "2026-12",
+        "meta": 130000,
+        "usuario": "guiadm"
+      }
+    },
+    "vendas": {
+      "-P6fHJIm1TxJ-2B6wI8I": {
+        "data": "2026-11-17",
+        "hora": "17:53",
+        "observacao": "Venda rápida (17:53)",
+        "usuario": "guiadm",
+        "valor": 220.8
+      },
+      "-P6iVte9E9nCS18pYTk6": {
+        "data": "2026-11-18",
+        "hora": "08:56",
+        "observacao": "Venda rápida (08:56)",
+        "usuario": "samarete",
+        "valor": 109467.72
+      },
+      "-P6iWG75bZGzAhGxR6KA": {
+        "data": "2026-11-18",
+        "hora": "08:57",
+        "observacao": "Venda rápida (08:57)",
+        "usuario": "guiadm",
+        "valor": 218.6
+      },
+      "-P6iXrp1Sc_P-FHrZoMV": {
+        "data": "2026-11-18",
+        "hora": "09:04",
+        "observacao": "Venda rápida (09:04)",
+        "usuario": "guiadm",
+        "valor": 83.9
+      },
+      "-P6iZwwx-qAWqWVHUjgO": {
+        "data": "2026-11-18",
+        "hora": "09:13",
+        "observacao": "Venda rápida (09:13)",
+        "usuario": "guiadm",
+        "valor": 109.9
+      },
+      "-P6iunQ4-G8d9D08bYpU": {
+        "data": "2026-11-18",
+        "hora": "10:49",
+        "observacao": "Venda rápida (10:49)",
+        "usuario": "guiadm",
+        "valor": 445.9
+      },
+      "-P6iyKLfjypMyokvTn6w": {
+        "data": "2026-11-18",
+        "hora": "11:04",
+        "observacao": "Venda rápida (11:04)",
+        "usuario": "guiadm",
+        "valor": 48.5
+      },
+      "-P6j3svLNLOnfuauk0nf": {
+        "data": "2026-11-18",
+        "hora": "11:33",
+        "observacao": "Venda rápida (11:33)",
+        "usuario": "guiadm",
+        "valor": 38.5
+      },
+      "-P6jEzYfcyAMseNT5eBE": {
+        "data": "2026-11-18",
+        "hora": "12:21",
+        "observacao": "Venda rápida (12:21)",
+        "usuario": "guiadm",
+        "valor": 459.6
+      },
+      "-P6jRp1pvNL6mh67rPZA": {
+        "data": "2026-11-18",
+        "hora": "13:17",
+        "observacao": "Venda rápida (13:17)",
+        "usuario": "samarete",
+        "valor": 69.8
+      },
+      "-P6jRqxI3GrL9Wfz3kj8": {
+        "data": "2026-11-18",
+        "hora": "13:18",
+        "observacao": "Venda rápida (13:18)",
+        "usuario": "samarete",
+        "valor": 298
+      },
+      "-P6jRrzohAvyMqZF_-Ko": {
+        "data": "2026-11-18",
+        "hora": "13:18",
+        "observacao": "Venda rápida (13:18)",
+        "usuario": "samarete",
+        "valor": 147.6
+      },
+      "-P6jRtWa14N5ikFIPlUL": {
+        "data": "2026-11-18",
+        "hora": "13:18",
+        "observacao": "Venda rápida (13:18)",
+        "usuario": "samarete",
+        "valor": 64.9
+      },
+      "-P6jRvYz9WgvQ2n7cYc1": {
+        "data": "2026-11-18",
+        "hora": "13:18",
+        "observacao": "Venda rápida (13:18)",
+        "usuario": "samarete",
+        "valor": 292.2
+      },
+      "-P6jRxdTDbIdu3lFRHPI": {
+        "data": "2026-11-18",
+        "hora": "13:18",
+        "observacao": "Venda rápida (13:18)",
+        "usuario": "samarete",
+        "valor": 308.8
+      },
+      "-P6jRyzhk0HPrT9V_DJL": {
+        "data": "2026-11-18",
+        "hora": "13:18",
+        "observacao": "Venda rápida (13:18)",
+        "usuario": "samarete",
+        "valor": 363.4
+      },
+      "-P6jRzww3NdOAJ0NKya7": {
+        "data": "2026-11-18",
+        "hora": "13:18",
+        "observacao": "Venda rápida (13:18)",
+        "usuario": "samarete",
+        "valor": 1710
+      },
+      "-P6jS0W7B7xFs0udkl0x": {
+        "data": "2026-11-18",
+        "hora": "13:18",
+        "observacao": "Venda rápida (13:18)",
+        "usuario": "samarete",
+        "valor": 379.4
+      },
+      "-P6jS27sxavSENccYNcH": {
+        "data": "2026-11-18",
+        "hora": "13:18",
+        "observacao": "Venda rápida (13:18)",
+        "usuario": "samarete",
+        "valor": 384.26
+      },
+      "-P6jS40kuAmqFM6b7QUa": {
+        "data": "2026-11-18",
+        "hora": "13:18",
+        "observacao": "Venda rápida (13:18)",
+        "usuario": "samarete",
+        "valor": 1128.4
+      },
+      "-P6jS5WLowN_xC5Aj9-D": {
+        "data": "2026-11-18",
+        "hora": "13:19",
+        "observacao": "Venda rápida (13:19)",
+        "usuario": "samarete",
+        "valor": 511.4
+      },
+      "-P6jS7ehSstD8czqTOmd": {
+        "data": "2026-11-18",
+        "hora": "13:19",
+        "observacao": "Venda rápida (13:19)",
+        "usuario": "samarete",
+        "valor": 1310.5
+      },
+      "-P6jS9NvcyHFG2AG2_iX": {
+        "data": "2026-11-18",
+        "hora": "13:19",
+        "observacao": "Venda rápida (13:19)",
+        "usuario": "samarete",
+        "valor": 22.14
+      },
+      "-P6jSAkcs2dQaNtQg2Xc": {
+        "data": "2026-11-18",
+        "hora": "13:19",
+        "observacao": "Venda rápida (13:19)",
+        "usuario": "samarete",
+        "valor": 11.9
+      },
+      "-P6jf5vHy6ofllIBJVR0": {
+        "data": "2026-11-18",
+        "hora": "14:20",
+        "observacao": "Venda rápida (14:20)",
+        "usuario": "samarete",
+        "valor": 963.4
+      },
+      "-P6jf6m_-yocVjJsqHsn": {
+        "data": "2026-11-18",
+        "hora": "14:20",
+        "observacao": "Venda rápida (14:20)",
+        "usuario": "samarete",
+        "valor": 311.84
+      },
+      "-P6jfANV175tJ70OuvKz": {
+        "data": "2026-11-18",
+        "hora": "14:20",
+        "observacao": "Venda rápida (14:20)",
+        "usuario": "samarete",
+        "valor": 282.7
+      },
+      "-P6jfDCCa6IFtZ9P4GTK": {
+        "data": "2026-11-18",
+        "hora": "14:20",
+        "observacao": "Venda rápida (14:20)",
+        "usuario": "samarete",
+        "valor": 1198.5
+      },
+      "-P6jpiFY9rPsqHf4cSbO": {
+        "data": "2026-11-18",
+        "hora": "15:06",
+        "observacao": "Venda rápida (15:06)",
+        "usuario": "guiadm",
+        "valor": 16.5
+      },
+      "-P6jrrfxy45lZGNoqelD": {
+        "data": "2026-11-18",
+        "hora": "15:16",
+        "observacao": "Venda rápida (15:16)",
+        "usuario": "guiadm",
+        "valor": 68.3
+      },
+      "-P6juHI6-sDOQdoiBCok": {
+        "data": "2026-11-18",
+        "hora": "15:26",
+        "observacao": "Venda rápida (15:26)",
+        "usuario": "guiadm",
+        "valor": 317.1
+      },
+      "-P6jxP-2YGWo4LoWSJQI": {
+        "data": "2026-11-18",
+        "hora": "15:40",
+        "observacao": "Venda rápida (15:40)",
+        "usuario": "samarete",
+        "valor": 208.84
+      },
+      "-P6jxQ0mvRs5YI5GSxeX": {
+        "data": "2026-11-18",
+        "hora": "15:40",
+        "observacao": "Venda rápida (15:40)",
+        "usuario": "samarete",
+        "valor": 304
+      },
+      "-P6jxQiyaICOqcj93aUF": {
+        "data": "2026-11-18",
+        "hora": "15:40",
+        "observacao": "Venda rápida (15:40)",
+        "usuario": "samarete",
+        "valor": 12.8
+      },
+      "-P6jxRtNkQZE2CCtfli0": {
+        "data": "2026-11-18",
+        "hora": "15:40",
+        "observacao": "Venda rápida (15:40)",
+        "usuario": "samarete",
+        "valor": 111.01
+      },
+      "-P6jxTN0-lPkRhMsGAAK": {
+        "data": "2026-11-18",
+        "hora": "15:40",
+        "observacao": "Venda rápida (15:40)",
+        "usuario": "samarete",
+        "valor": 123.4
+      },
+      "-P6jyaLiGHDvsVvBhfK3": {
+        "data": "2026-11-18",
+        "hora": "15:45",
+        "observacao": "Venda rápida (15:45)",
+        "usuario": "guiadm",
+        "valor": 246.8
+      },
+      "-P6k2k5eg-BsKNY9Ws05": {
+        "data": "2026-11-18",
+        "hora": "16:07",
+        "observacao": "Venda rápida (16:07)",
+        "usuario": "samarete",
+        "valor": 1775.1
+      },
+      "-P6kGBZNaEoKOsc55Ig0": {
+        "data": "2026-11-18",
+        "hora": "17:06",
+        "observacao": "Venda rápida (17:06)",
+        "usuario": "guiadm",
+        "valor": 550.5
+      },
+      "-P6kK5eACX4_E_9yCDgh": {
+        "data": "2026-11-18",
+        "hora": "17:23",
+        "observacao": "Venda rápida (17:23)",
+        "usuario": "guiadm",
+        "valor": 2376.8
+      },
+      "-P6kKR-_r1CQPWhemz2Y": {
+        "data": "2026-11-18",
+        "hora": "17:25",
+        "observacao": "Venda rápida (17:25)",
+        "usuario": "guiadm",
+        "valor": 408
+      },
+      "-P6kM_2FIELdqJ-HSOFJ": {
+        "data": "2026-11-18",
+        "hora": "17:34",
+        "observacao": "Venda rápida (17:34)",
+        "usuario": "samarete",
+        "valor": 51.16
+      },
+      "-P6kMbCkvt5fNhB3ecJa": {
+        "data": "2026-11-18",
+        "hora": "17:34",
+        "observacao": "Venda rápida (17:34)",
+        "usuario": "samarete",
+        "valor": 477.7
+      },
+      "-P6kMcaquvDLacXR_RhH": {
+        "data": "2026-11-18",
+        "hora": "17:34",
+        "observacao": "Venda rápida (17:34)",
+        "usuario": "samarete",
+        "valor": 43.47
+      },
+      "-P6kMdfL8EkiKK_C4CuJ": {
+        "data": "2026-11-18",
+        "hora": "17:34",
+        "observacao": "Venda rápida (17:34)",
+        "usuario": "samarete",
+        "valor": 109.9
+      },
+      "-P6kMemqjU9Lem_R32Km": {
+        "data": "2026-11-18",
+        "hora": "17:34",
+        "observacao": "Venda rápida (17:34)",
+        "usuario": "samarete",
+        "valor": 339.9
+      },
+      "-P6kMfjGXpHOMRFnwFEZ": {
+        "data": "2026-11-18",
+        "hora": "17:35",
+        "observacao": "Venda rápida (17:35)",
+        "usuario": "samarete",
+        "valor": 127.9
+      },
+      "-P6kQJoljqh2dDx1f-AD": {
+        "data": "2026-11-18",
+        "hora": "17:50",
+        "observacao": "Venda rápida (17:50)",
+        "usuario": "guiadm",
+        "valor": 209.8
+      },
+      "-P6kRNV5liZO-59CH8eQ": {
+        "data": "2026-11-18",
+        "hora": "17:55",
+        "observacao": "Venda rápida (17:55)",
+        "usuario": "samarete",
+        "valor": 88.92
+      },
+      "-P6kRO8-KRuro3B_7bBN": {
+        "data": "2026-11-18",
+        "hora": "17:55",
+        "observacao": "Venda rápida (17:55)",
+        "usuario": "samarete",
+        "valor": 106.5
+      },
+      "-P6nUTdi6Q5cQEnZIU0x": {
+        "data": "2026-11-19",
+        "hora": "08:07",
+        "observacao": "Venda rápida (08:07)",
+        "usuario": "guiadm",
+        "valor": 426.6
+      },
+      "-P6naU2PnmawCGR3PpWO": {
+        "data": "2026-11-19",
+        "hora": "08:38",
+        "observacao": "Venda rápida (08:38)",
+        "usuario": "guiadm",
+        "valor": 730.1
+      },
+      "-P6nbvzYiZN-0xoEvkII": {
+        "data": "2026-11-19",
+        "hora": "08:44",
+        "observacao": "Venda rápida (08:44)",
+        "usuario": "guiadm",
+        "valor": 120
+      },
+      "-P6nhlQMufnyVyg95DdO": {
+        "data": "2026-11-19",
+        "hora": "09:10",
+        "observacao": "Venda rápida (09:10)",
+        "usuario": "guiadm",
+        "valor": 184.9
+      },
+      "-P6njGBDkUlBsnobmQ2w": {
+        "data": "2026-11-19",
+        "hora": "09:16",
+        "observacao": "Venda rápida (09:16)",
+        "usuario": "guiadm",
+        "valor": 317.2
+      },
+      "-P6nln-ek4b4fo1c5Z6A": {
+        "data": "2026-11-19",
+        "hora": "09:27",
+        "observacao": "Venda rápida (09:27)",
+        "usuario": "guiadm",
+        "valor": 28.71
+      },
+      "-P6ntXiL4YRFQuuuJimw": {
+        "data": "2026-11-19",
+        "hora": "10:01",
+        "observacao": "Venda rápida (10:01)",
+        "usuario": "guiadm",
+        "valor": 14.94
+      },
+      "-P6nvVpkExxq6OonuyEW": {
+        "data": "2026-11-19",
+        "hora": "10:10",
+        "observacao": "Venda rápida (10:10)",
+        "usuario": "guiadm",
+        "valor": 204.54
+      },
+      "-P6o-X6kv6Mu9twtFwnA": {
+        "data": "2026-11-19",
+        "hora": "10:32",
+        "observacao": "Venda rápida (10:32)",
+        "usuario": "guiadm",
+        "valor": 293
+      },
+      "-P6o5C07_11sZish1Meo": {
+        "data": "2026-11-19",
+        "hora": "10:57",
+        "observacao": "Venda rápida (10:57)",
+        "usuario": "guiadm",
+        "valor": 179.6
+      },
+      "-P6oPG4RFd2t9IqPneoy": {
+        "data": "2026-11-19",
+        "hora": "12:24",
+        "observacao": "Venda rápida (12:24)",
+        "usuario": "guiadm",
+        "valor": 260
+      },
+      "-P6opqha0v4sAS_F-TOg": {
+        "data": "2026-11-19",
+        "hora": "14:25",
+        "observacao": "Venda rápida (14:25)",
+        "usuario": "samarete",
+        "valor": 55.5
+      },
+      "-P6ops3xq-_RetwaY9vG": {
+        "data": "2026-11-19",
+        "hora": "14:25",
+        "observacao": "Venda rápida (14:25)",
+        "usuario": "samarete",
+        "valor": 398.34
+      },
+      "-P6optAZLh9KFhjRkmAa": {
+        "data": "2026-11-19",
+        "hora": "14:25",
+        "observacao": "Venda rápida (14:25)",
+        "usuario": "samarete",
+        "valor": 296.8
+      },
+      "-P6optyxs2dO0Fiqs2K1": {
+        "data": "2026-11-19",
+        "hora": "14:25",
+        "observacao": "Venda rápida (14:25)",
+        "usuario": "samarete",
+        "valor": 200
+      },
+      "-P6opuvRkptCG_HJ6Kke": {
+        "data": "2026-11-19",
+        "hora": "14:25",
+        "observacao": "Venda rápida (14:25)",
+        "usuario": "samarete",
+        "valor": 775.9
+      },
+      "-P6opvoIeVZs28Td8fdP": {
+        "data": "2026-11-19",
+        "hora": "14:25",
+        "observacao": "Venda rápida (14:25)",
+        "usuario": "samarete",
+        "valor": 355
+      },
+      "-P6opwjhnFQsuO4I6d5n": {
+        "data": "2026-11-19",
+        "hora": "14:25",
+        "observacao": "Venda rápida (14:25)",
+        "usuario": "samarete",
+        "valor": 511.66
+      },
+      "-P6opxtFJGFmKscg1sno": {
+        "data": "2026-11-19",
+        "hora": "14:25",
+        "observacao": "Venda rápida (14:25)",
+        "usuario": "samarete",
+        "valor": 476.7
+      },
+      "-P6opykf1eWIzsP5sjVr": {
+        "data": "2026-11-19",
+        "hora": "14:25",
+        "observacao": "Venda rápida (14:25)",
+        "usuario": "samarete",
+        "valor": 105.4
+      },
+      "-P6opz_OEAW4QhuhTRrF": {
+        "data": "2026-11-19",
+        "hora": "14:25",
+        "observacao": "Venda rápida (14:25)",
+        "usuario": "samarete",
+        "valor": 172.2
+      },
+      "-P6oq-Kh18ludEv2jUcX": {
+        "data": "2026-11-19",
+        "hora": "14:26",
+        "observacao": "Venda rápida (14:26)",
+        "usuario": "samarete",
+        "valor": 93.8
+      },
+      "-P6oq0V3iTitUYEpPnF7": {
+        "data": "2026-11-19",
+        "hora": "14:26",
+        "observacao": "Venda rápida (14:26)",
+        "usuario": "samarete",
+        "valor": 401.68
+      },
+      "-P6oq19hW7yLmFbsClEM": {
+        "data": "2026-11-19",
+        "hora": "14:26",
+        "observacao": "Venda rápida (14:26)",
+        "usuario": "samarete",
+        "valor": 127.8
+      },
+      "-P6oq1wkn_ZPJMO6_5Rx": {
+        "data": "2026-11-19",
+        "hora": "14:26",
+        "observacao": "Venda rápida (14:26)",
+        "usuario": "samarete",
+        "valor": 175.6
+      },
+      "-P6oq2orjflXrsXqILOa": {
+        "data": "2026-11-19",
+        "hora": "14:26",
+        "observacao": "Venda rápida (14:26)",
+        "usuario": "samarete",
+        "valor": 136.92
+      },
+      "-P6oq44kEjpIRbqCux8N": {
+        "data": "2026-11-19",
+        "hora": "14:26",
+        "observacao": "Venda rápida (14:26)",
+        "usuario": "samarete",
+        "valor": 387
+      },
+      "-P6oq5xUY-6Gppm7pwqF": {
+        "data": "2026-11-19",
+        "hora": "14:26",
+        "observacao": "Venda rápida (14:26)",
+        "usuario": "samarete",
+        "valor": 397.38
+      },
+      "-P6oqeRP5b0lXUqSn332": {
+        "data": "2026-11-19",
+        "hora": "14:28",
+        "observacao": "Venda rápida (14:28)",
+        "usuario": "guiadm",
+        "valor": 259.6
+      },
+      "-P6ou6qSl6ZA_qUt_VZd": {
+        "data": "2026-11-19",
+        "hora": "14:43",
+        "observacao": "Venda rápida (14:43)",
+        "usuario": "guiadm",
+        "valor": 306.95
+      },
+      "-P6oz82gyep1ddtAZ4pF": {
+        "data": "2026-11-19",
+        "hora": "15:05",
+        "observacao": "Venda rápida (15:05)",
+        "usuario": "samarete",
+        "valor": 545.8
+      },
+      "-P6oz9Nv2C1db3dZZTCF": {
+        "data": "2026-11-19",
+        "hora": "15:06",
+        "observacao": "Venda rápida (15:06)",
+        "usuario": "samarete",
+        "valor": 143.3
+      },
+      "-P6ozAMoKiCB6GrK7h3E": {
+        "data": "2026-11-19",
+        "hora": "15:06",
+        "observacao": "Venda rápida (15:06)",
+        "usuario": "samarete",
+        "valor": 199.6
+      },
+      "-P6p5mBa03gWD8YgZ-4K": {
+        "data": "2026-11-19",
+        "hora": "15:39",
+        "observacao": "Venda rápida (15:39)",
+        "usuario": "guiadm",
+        "valor": 189.7
+      },
+      "-P6p8s4t8nPcDbkGKSyt": {
+        "data": "2026-11-19",
+        "hora": "15:52",
+        "observacao": "Venda rápida (15:52)",
+        "usuario": "guiadm",
+        "valor": 257.3
+      },
+      "-P6pMJJ0QNZiOdR3Ufbx": {
+        "data": "2026-11-19",
+        "hora": "16:51",
+        "observacao": "Venda rápida (16:51)",
+        "usuario": "guiadm",
+        "valor": 19
+      },
+      "-P6slYDtikA21BwrPurJ": {
+        "data": "2026-11-20",
+        "hora": "08:45",
+        "observacao": "Venda rápida (08:45)",
+        "usuario": "guiadm",
+        "valor": 109.9
+      },
+      "-P6smrHP6ARqj1Gb-mLW": {
+        "data": "2026-11-20",
+        "hora": "08:50",
+        "observacao": "Venda rápida (08:50)",
+        "usuario": "guiadm",
+        "valor": 86.9
+      },
+      "-P6sqIzdnz072TZy6FVN": {
+        "data": "2026-11-20",
+        "hora": "09:05",
+        "observacao": "Venda rápida (09:05)",
+        "usuario": "samarete",
+        "valor": 199.6
+      },
+      "-P6sqJqZngAx8GyDeUvj": {
+        "data": "2026-11-20",
+        "hora": "09:05",
+        "observacao": "Venda rápida (09:05)",
+        "usuario": "samarete",
+        "valor": 41.9
+      },
+      "-P6sqKggY_wmdXgxDt8c": {
+        "data": "2026-11-20",
+        "hora": "09:05",
+        "observacao": "Venda rápida (09:05)",
+        "usuario": "samarete",
+        "valor": 50.8
+      },
+      "-P6sqLW4-djR4dJ0kGLM": {
+        "data": "2026-11-20",
+        "hora": "09:05",
+        "observacao": "Venda rápida (09:05)",
+        "usuario": "samarete",
+        "valor": 90.7
+      },
+      "-P6sqMN13EbBHfJI6KHv": {
+        "data": "2026-11-20",
+        "hora": "09:06",
+        "observacao": "Venda rápida (09:06)",
+        "usuario": "samarete",
+        "valor": 102.72
+      },
+      "-P6sqNgHFHEtuE_GPkb7": {
+        "data": "2026-11-20",
+        "hora": "09:06",
+        "observacao": "Venda rápida (09:06)",
+        "usuario": "samarete",
+        "valor": 616
+      },
+      "-P6sqOWWtvSiY77UIqgi": {
+        "data": "2026-11-20",
+        "hora": "09:06",
+        "observacao": "Venda rápida (09:06)",
+        "usuario": "samarete",
+        "valor": 41.5
+      },
+      "-P6sqW2nj25HAuw0IK-X": {
+        "data": "2026-11-20",
+        "hora": "09:06",
+        "observacao": "Venda rápida (09:06)",
+        "usuario": "samarete",
+        "valor": 611.34
+      },
+      "-P6sqWrR4AF91Ix2sVl7": {
+        "data": "2026-11-20",
+        "hora": "09:06",
+        "observacao": "Venda rápida (09:06)",
+        "usuario": "samarete",
+        "valor": 68.3
+      },
+      "-P6t5Oa19wxj9Sdf3LCl": {
+        "data": "2026-11-20",
+        "hora": "10:16",
+        "observacao": "Venda rápida (10:16)",
+        "usuario": "samarete",
+        "valor": 132.7
+      },
+      "-P6t5PLa1zo4On_CIhOm": {
+        "data": "2026-11-20",
+        "hora": "10:16",
+        "observacao": "Venda rápida (10:16)",
+        "usuario": "samarete",
+        "valor": 46.88
+      },
+      "-P6tbx-WKNlnDx2zNlX7": {
+        "data": "2026-11-20",
+        "hora": "12:42",
+        "observacao": "Venda rápida (12:42)",
+        "usuario": "guiadm",
+        "valor": 349.9
+      },
+      "-P77593iKHyFjzSXm33G": {
+        "data": "2026-11-23",
+        "hora": "08:09",
+        "observacao": "Venda rápida (08:09)",
+        "usuario": "guiadm",
+        "valor": 73.8
+      },
+      "-P7779exs71mmaJ18YzS": {
+        "data": "2026-11-23",
+        "hora": "08:18",
+        "observacao": "Venda rápida (08:18)",
+        "usuario": "guiadm",
+        "valor": 290.8
+      },
+      "-P7794CR1fCqswZYYyzD": {
+        "data": "2026-11-23",
+        "hora": "08:26",
+        "observacao": "Venda rápida (08:26)",
+        "usuario": "guiadm",
+        "valor": 1556.9
+      },
+      "-P77AIpvlmBeLQWdes0D": {
+        "data": "2026-11-23",
+        "hora": "08:31",
+        "observacao": "Venda rápida (08:31)",
+        "usuario": "guiadm",
+        "valor": 221.29
+      },
+      "-P77BGsfAnUDW3KrgKAU": {
+        "data": "2026-11-23",
+        "hora": "08:36",
+        "observacao": "Venda rápida (08:36)",
+        "usuario": "guiadm",
+        "valor": 53.8
+      },
+      "-P77BvUWKPviGox9CmXw": {
+        "data": "2026-11-23",
+        "hora": "08:38",
+        "observacao": "Venda rápida (08:38)",
+        "usuario": "guiadm",
+        "valor": 400.46
+      },
+      "-P77CrQG8UyMg0Lizt5J": {
+        "data": "2026-11-23",
+        "hora": "08:43",
+        "observacao": "Venda rápida (08:43)",
+        "usuario": "guiadm",
+        "valor": 76.9
+      },
+      "-P77E96iz6gBMr97eChg": {
+        "data": "2026-11-23",
+        "hora": "08:48",
+        "observacao": "Venda rápida (08:48)",
+        "usuario": "guiadm",
+        "valor": 98.7
+      },
+      "-P77Ehy2ORXzaLuhnRqf": {
+        "data": "2026-11-23",
+        "hora": "08:51",
+        "observacao": "Venda rápida (08:51)",
+        "usuario": "guiadm",
+        "valor": 151.8
+      },
+      "-P77HIFdo109qKDTUV5b": {
+        "data": "2026-11-23",
+        "hora": "09:02",
+        "observacao": "Venda rápida (09:02)",
+        "usuario": "guiadm",
+        "valor": 429.47
+      },
+      "-P77IjR2XphyWTDstriz": {
+        "data": "2026-11-23",
+        "hora": "09:08",
+        "observacao": "Venda rápida (09:08)",
+        "usuario": "guiadm",
+        "valor": 447
+      },
+      "-P77KFDsV-FR2Vzz4lwJ": {
+        "data": "2026-11-23",
+        "hora": "09:15",
+        "observacao": "Venda rápida (09:15)",
+        "usuario": "guiadm",
+        "valor": 533.78
+      },
+      "-P77Q-MXezOOb227I_Cy": {
+        "data": "2026-11-23",
+        "hora": "09:40",
+        "observacao": "Venda rápida (09:40)",
+        "usuario": "guiadm",
+        "valor": 154.45
+      },
+      "-P77TiLfO3is_xXD-DxV": {
+        "data": "2026-11-23",
+        "hora": "09:56",
+        "observacao": "Venda rápida (09:56)",
+        "usuario": "guiadm",
+        "valor": 79.5
+      },
+      "-P77WzGm07-YKYMGy4ZZ": {
+        "data": "2026-11-23",
+        "hora": "10:10",
+        "observacao": "Venda rápida (10:10)",
+        "usuario": "guiadm",
+        "valor": 107.8
+      },
+      "-P77dIab7LwhbUX-xzw8": {
+        "data": "2026-11-23",
+        "hora": "10:42",
+        "observacao": "Venda rápida (10:42)",
+        "usuario": "guiadm",
+        "valor": 156.78
+      },
+      "-P77enEHAuEcrb3FlDfP": {
+        "data": "2026-11-23",
+        "hora": "10:49",
+        "observacao": "Venda rápida (10:49)",
+        "usuario": "guiadm",
+        "valor": 163.5
+      },
+      "-P77pKpHgkIo7WIcRNTY": {
+        "data": "2026-11-23",
+        "hora": "11:35",
+        "observacao": "Venda rápida (11:35)",
+        "usuario": "guiadm",
+        "valor": 784.7
+      },
+      "-P77pk6RQ4q-EJUWvG80": {
+        "data": "2026-11-23",
+        "hora": "11:37",
+        "observacao": "Venda rápida (11:37)",
+        "usuario": "guiadm",
+        "valor": 219
+      },
+      "-P77r5y1GwUfmdE-GXFb": {
+        "data": "2026-11-23",
+        "hora": "11:43",
+        "observacao": "Venda rápida (11:43)",
+        "usuario": "guiadm",
+        "valor": 359.9
+      },
+      "-P77wrgfWzpiFPUYDT26": {
+        "data": "2026-11-23",
+        "hora": "12:08",
+        "observacao": "Venda rápida (12:08)",
+        "usuario": "guiadm",
+        "valor": 299.76
+      },
+      "-P78PeyS_ymNMkwgoJy9": {
+        "data": "2026-11-23",
+        "hora": "14:18",
+        "observacao": "Venda rápida (14:18)",
+        "usuario": "guiadm",
+        "valor": 913.8
+      },
+      "-P78TM2UGXJZ2mFS-JgO": {
+        "data": "2026-11-23",
+        "hora": "14:34",
+        "observacao": "Venda rápida (14:34)",
+        "usuario": "guiadm",
+        "valor": 421.8
+      },
+      "-P78TeK8sJ1zS8qK6i_h": {
+        "data": "2026-11-23",
+        "hora": "14:36",
+        "observacao": "Venda rápida (14:36)",
+        "usuario": "guiadm",
+        "valor": 174.6
+      },
+      "-P78V-eHP8XmtPmUm8na": {
+        "data": "2026-11-23",
+        "hora": "14:41",
+        "observacao": "Venda rápida (14:41)",
+        "usuario": "guiadm",
+        "valor": 21.8
+      },
+      "-P78W9zi0eZrLHxyJi-C": {
+        "data": "2026-11-23",
+        "hora": "14:47",
+        "observacao": "Venda rápida (14:47)",
+        "usuario": "guiadm",
+        "valor": 384.4
+      },
+      "-P78ZQ-wHEyWGnpHB3h4": {
+        "data": "2026-11-23",
+        "hora": "15:01",
+        "observacao": "Venda rápida (15:01)",
+        "usuario": "guiadm",
+        "valor": 143.84
+      },
+      "-P78_tpIDLvFQZEaWg08": {
+        "data": "2026-11-23",
+        "hora": "15:07",
+        "observacao": "Venda rápida (15:07)",
+        "usuario": "guiadm",
+        "valor": 302.5
+      },
+      "-P78flv-iEa-PSdsDMqa": {
+        "data": "2026-11-23",
+        "hora": "15:33",
+        "observacao": "Venda rápida (15:33)",
+        "usuario": "guiadm",
+        "valor": 151
+      },
+      "-P78g6cDhe5J2dDGOxWg": {
+        "data": "2026-11-23",
+        "hora": "15:34",
+        "observacao": "Venda rápida (15:34)",
+        "usuario": "guiadm",
+        "valor": 53.8
+      },
+      "-P78iPpLSIcW5MU1AEWF": {
+        "data": "2026-11-23",
+        "hora": "15:44",
+        "observacao": "Venda rápida (15:44)",
+        "usuario": "samarete",
+        "valor": 448.05
+      },
+      "-P78iR7rI2r61cgTGZ-X": {
+        "data": "2026-11-23",
+        "hora": "15:44",
+        "observacao": "Venda rápida (15:44)",
+        "usuario": "samarete",
+        "valor": 41
+      },
+      "-P78iSpAeaPHA29WDcv8": {
+        "data": "2026-11-23",
+        "hora": "15:45",
+        "observacao": "Venda rápida (15:45)",
+        "usuario": "samarete",
+        "valor": 928.23
+      },
+      "-P78iTc5OjA5NA38tnPc": {
+        "data": "2026-11-23",
+        "hora": "15:45",
+        "observacao": "Venda rápida (15:45)",
+        "usuario": "samarete",
+        "valor": 266.76
+      },
+      "-P78iUL7B8EnU5fLDfED": {
+        "data": "2026-11-23",
+        "hora": "15:45",
+        "observacao": "Venda rápida (15:45)",
+        "usuario": "samarete",
+        "valor": 75.4
+      },
+      "-P78iWcL8HDKozPU2K4Q": {
+        "data": "2026-11-23",
+        "hora": "15:45",
+        "observacao": "Venda rápida (15:45)",
+        "usuario": "samarete",
+        "valor": 179.9
+      },
+      "-P78iXY3uBvfDYx7QYRc": {
+        "data": "2026-11-23",
+        "hora": "15:45",
+        "observacao": "Venda rápida (15:45)",
+        "usuario": "samarete",
+        "valor": 118.97
+      },
+      "-P78iYD99mixM46ay6WA": {
+        "data": "2026-11-23",
+        "hora": "15:45",
+        "observacao": "Venda rápida (15:45)",
+        "usuario": "samarete",
+        "valor": 55.5
+      },
+      "-P78iZ4eBPvj43MMXGG5": {
+        "data": "2026-11-23",
+        "hora": "15:45",
+        "observacao": "Venda rápida (15:45)",
+        "usuario": "samarete",
+        "valor": 38.4
+      },
+      "-P78iZpt7u3K0TiYzNo3": {
+        "data": "2026-11-23",
+        "hora": "15:45",
+        "observacao": "Venda rápida (15:45)",
+        "usuario": "samarete",
+        "valor": 84.9
+      },
+      "-P78i__uroz7mPgv8Rjn": {
+        "data": "2026-11-23",
+        "hora": "15:45",
+        "observacao": "Venda rápida (15:45)",
+        "usuario": "samarete",
+        "valor": 113.4
+      },
+      "-P78iaJDgXyKKGkMtr42": {
+        "data": "2026-11-23",
+        "hora": "15:45",
+        "observacao": "Venda rápida (15:45)",
+        "usuario": "samarete",
+        "valor": 500.8
+      },
+      "-P78ib9AQHOJK5mby6p-": {
+        "data": "2026-11-23",
+        "hora": "15:45",
+        "observacao": "Venda rápida (15:45)",
+        "usuario": "samarete",
+        "valor": 84
+      },
+      "-P78ic-2owp6A14ruCeI": {
+        "data": "2026-11-23",
+        "hora": "15:45",
+        "observacao": "Venda rápida (15:45)",
+        "usuario": "samarete",
+        "valor": 532
+      },
+      "-P78idC9dUc_zqXDk59h": {
+        "data": "2026-11-23",
+        "hora": "15:45",
+        "observacao": "Venda rápida (15:45)",
+        "usuario": "samarete",
+        "valor": 600
+      },
+      "-P78ie1zk-HHSW3rjNqJ": {
+        "data": "2026-11-23",
+        "hora": "15:45",
+        "observacao": "Venda rápida (15:45)",
+        "usuario": "samarete",
+        "valor": 119
+      },
+      "-P78iee7l3WlvmubiO7j": {
+        "data": "2026-11-23",
+        "hora": "15:45",
+        "observacao": "Venda rápida (15:45)",
+        "usuario": "samarete",
+        "valor": 30
+      },
+      "-P78ifo6s4IddyohZHx-": {
+        "data": "2026-11-23",
+        "hora": "15:46",
+        "observacao": "Venda rápida (15:46)",
+        "usuario": "samarete",
+        "valor": 846
+      },
+      "-P78igjB88Ka9K-SljJX": {
+        "data": "2026-11-23",
+        "hora": "15:46",
+        "observacao": "Venda rápida (15:46)",
+        "usuario": "samarete",
+        "valor": 94
+      },
+      "-P78ihsBJGMjdIUgglxQ": {
+        "data": "2026-11-23",
+        "hora": "15:46",
+        "observacao": "Venda rápida (15:46)",
+        "usuario": "samarete",
+        "valor": 280
+      },
+      "-P78iioCdP5sob5n04xU": {
+        "data": "2026-11-23",
+        "hora": "15:46",
+        "observacao": "Venda rápida (15:46)",
+        "usuario": "samarete",
+        "valor": 476.7
+      },
+      "-P78ikQ1Mc0DiY-VMYYO": {
+        "data": "2026-11-23",
+        "hora": "15:46",
+        "observacao": "Venda rápida (15:46)",
+        "usuario": "samarete",
+        "valor": 106.00298
+      },
+      "-P78ioOv2KrYliVLgdyM": {
+        "data": "2026-11-23",
+        "hora": "15:46",
+        "observacao": "Venda rápida (15:46)",
+        "usuario": "samarete",
+        "valor": 29.8
+      },
+      "-P78ipjBSaKbJmdLtIOd": {
+        "data": "2026-11-23",
+        "hora": "15:46",
+        "observacao": "Venda rápida (15:46)",
+        "usuario": "samarete",
+        "valor": 31.6
+      },
+      "-P78iq_pderHy935xkzd": {
+        "data": "2026-11-23",
+        "hora": "15:46",
+        "observacao": "Venda rápida (15:46)",
+        "usuario": "samarete",
+        "valor": 675
+      },
+      "-P78it3UUptv_6V9eRM4": {
+        "data": "2026-11-23",
+        "hora": "15:46",
+        "observacao": "Venda rápida (15:46)",
+        "usuario": "samarete",
+        "valor": 231.45
+      },
+      "-P78lwVllz1nE-Eue6dN": {
+        "data": "2026-11-23",
+        "hora": "16:00",
+        "observacao": "Venda rápida (16:00)",
+        "usuario": "guiadm",
+        "valor": 121.7
+      },
+      "-P78wmoFNH6TKikaS3DA": {
+        "data": "2026-11-23",
+        "hora": "16:47",
+        "observacao": "Venda rápida (16:47)",
+        "usuario": "guiadm",
+        "valor": 261.54
+      },
+      "-P794TjzPhww74UjhzKd": {
+        "data": "2026-11-23",
+        "hora": "17:25",
+        "observacao": "Venda rápida (17:25)",
+        "usuario": "samarete",
+        "valor": 189.92
+      },
+      "-P794VDBUpXaoGGrwqo_": {
+        "data": "2026-11-23",
+        "hora": "17:25",
+        "observacao": "Venda rápida (17:25)",
+        "usuario": "samarete",
+        "valor": 336.96
+      },
+      "-P794VyBd3fEqG4bVN1a": {
+        "data": "2026-11-23",
+        "hora": "17:25",
+        "observacao": "Venda rápida (17:25)",
+        "usuario": "samarete",
+        "valor": 170.4
+      },
+      "-P794WWH68zI4LXGSlKK": {
+        "data": "2026-11-23",
+        "hora": "17:25",
+        "observacao": "Venda rápida (17:25)",
+        "usuario": "samarete",
+        "valor": 140
+      },
+      "-P794XIPoASEzE76ZKGK": {
+        "data": "2026-11-23",
+        "hora": "17:25",
+        "observacao": "Venda rápida (17:25)",
+        "usuario": "samarete",
+        "valor": 110.78
+      },
+      "-P794Y1u6YB5fAZSkCri": {
+        "data": "2026-11-23",
+        "hora": "17:25",
+        "observacao": "Venda rápida (17:25)",
+        "usuario": "samarete",
+        "valor": 105.82
+      },
+      "-P795de_WH5edtCdAvpc": {
+        "data": "2026-11-23",
+        "hora": "17:30",
+        "observacao": "Venda rápida (17:30)",
+        "usuario": "guiadm",
+        "valor": 250
+      },
+      "-P79AbO0WkNeaXt_HAsp": {
+        "data": "2026-11-23",
+        "hora": "17:52",
+        "observacao": "Venda rápida (17:52)",
+        "usuario": "guiadm",
+        "valor": 169.9
+      },
+      "-P7CNI-U2PUbO3EnBO64": {
+        "data": "2026-11-24",
+        "hora": "08:46",
+        "observacao": "Venda rápida (08:46)",
+        "usuario": "guiadm",
+        "valor": 558.18
+      },
+      "-P7Cn3ryCyHJDPg5-67v": {
+        "data": "2026-11-24",
+        "hora": "10:43",
+        "observacao": "Venda rápida (10:43)",
+        "usuario": "guiadm",
+        "valor": 197
+      },
+      "-P7Cn4aO7g6D7tYEJ-3N": {
+        "data": "2026-11-24",
+        "hora": "10:43",
+        "observacao": "Venda rápida (10:43)",
+        "usuario": "guiadm",
+        "valor": 444.5
+      },
+      "-P7Cn5TBX3hT2okpRi22": {
+        "data": "2026-11-24",
+        "hora": "10:43",
+        "observacao": "Venda rápida (10:43)",
+        "usuario": "guiadm",
+        "valor": 153.75
+      },
+      "-P7Cn688tIUVcU1LlA4x": {
+        "data": "2026-11-24",
+        "hora": "10:43",
+        "observacao": "Venda rápida (10:43)",
+        "usuario": "guiadm",
+        "valor": 109
+      },
+      "-P7Cn7-r17RyP1MqA9wU": {
+        "data": "2026-11-24",
+        "hora": "10:43",
+        "observacao": "Venda rápida (10:43)",
+        "usuario": "guiadm",
+        "valor": 298
+      },
+      "-P7CnCSMW9c6Mzu36H6V": {
+        "data": "2026-11-24",
+        "hora": "10:44",
+        "observacao": "Venda rápida (10:44)",
+        "usuario": "guiadm",
+        "valor": 224.29
+      },
+      "-P7CnDcUryniNhXt8nqu": {
+        "data": "2026-11-24",
+        "hora": "10:44",
+        "observacao": "Venda rápida (10:44)",
+        "usuario": "guiadm",
+        "valor": 246.1
+      },
+      "-P7CnrD3ZvoQ8HGDnSDR": {
+        "data": "2026-11-24",
+        "hora": "10:47",
+        "observacao": "Venda rápida (10:47)",
+        "usuario": "guiadm",
+        "valor": 719.28
+      },
+      "-P7CvgVhHOLF7-ERfQTF": {
+        "data": "2026-11-24",
+        "hora": "11:21",
+        "observacao": "Venda rápida (11:21)",
+        "usuario": "guiadm",
+        "valor": 69.8
+      },
+      "-P7D-iZAGwh6FG-Ie0fn": {
+        "data": "2026-11-24",
+        "hora": "11:43",
+        "observacao": "Venda rápida (11:43)",
+        "usuario": "guiadm",
+        "valor": 39.56
+      },
+      "-P7D6EismdTNJ-zc1f42": {
+        "data": "2026-11-24",
+        "hora": "12:11",
+        "observacao": "Venda rápida (12:11)",
+        "usuario": "guiadm",
+        "valor": 117.8
+      },
+      "-P7D9JS2L81vY_ykXGId": {
+        "data": "2026-11-24",
+        "hora": "12:25",
+        "observacao": "Venda rápida (12:25)",
+        "usuario": "guiadm",
+        "valor": 71.9
+      },
+      "-P7DWBQCjylKEDQIl9O_": {
+        "data": "2026-11-24",
+        "hora": "14:05",
+        "observacao": "Venda rápida (14:05)",
+        "usuario": "samarete",
+        "valor": 11605.41
+      },
+      "-P7DWIeBhi1O3qc2iW2Z": {
+        "data": "2026-11-24",
+        "hora": "14:05",
+        "observacao": "Venda rápida (14:05)",
+        "usuario": "samarete",
+        "valor": 99.6
+      },
+      "-P7DWJYSJ-pVAOtXVhXh": {
+        "data": "2026-11-24",
+        "hora": "14:05",
+        "observacao": "Venda rápida (14:05)",
+        "usuario": "samarete",
+        "valor": 46.88
+      },
+      "-P7D_w7p69mhUnYjpA_A": {
+        "data": "2026-11-24",
+        "hora": "14:25",
+        "observacao": "Venda rápida (14:25)",
+        "usuario": "guiadm",
+        "valor": 1200
+      },
+      "-P7DeEn_WU_ymlukXDMH": {
+        "data": "2026-11-24",
+        "hora": "14:44",
+        "observacao": "Venda rápida (14:44)",
+        "usuario": "guiadm",
+        "valor": 198.9
+      },
+      "-P7Dkm_W4HL1hpKP8eAn": {
+        "data": "2026-11-24",
+        "hora": "15:13",
+        "observacao": "Venda rápida (15:13)",
+        "usuario": "guiadm",
+        "valor": 523.08
+      },
+      "-P7DmPv1UxXDtDvQ1A2q": {
+        "data": "2026-11-24",
+        "hora": "15:20",
+        "observacao": "Venda rápida (15:20)",
+        "usuario": "guiadm",
+        "valor": 436.9
+      },
+      "-P7DoUmbhjz7QmPAwLGN": {
+        "data": "2026-11-24",
+        "hora": "15:29",
+        "observacao": "Venda rápida (15:29)",
+        "usuario": "guiadm",
+        "valor": 9.8
+      },
+      "-P7Dw5bpTO5mYIIDqVPl": {
+        "data": "2026-11-24",
+        "hora": "16:02",
+        "observacao": "Venda rápida (16:02)",
+        "usuario": "guiadm",
+        "valor": 2784.01
+      },
+      "-P7Dzmj8z8BYK7-NHxx-": {
+        "data": "2026-11-24",
+        "hora": "16:18",
+        "observacao": "Venda rápida (16:18)",
+        "usuario": "samarete",
+        "valor": 205.82
+      },
+      "-P7EBVI6pkBHGe-01on7": {
+        "data": "2026-11-24",
+        "hora": "17:14",
+        "observacao": "Venda rápida (17:14)",
+        "usuario": "guiadm",
+        "valor": 728.5
+      },
+      "-P7EG-DCWvSUyHzp4wfB": {
+        "data": "2026-11-24",
+        "hora": "17:34",
+        "observacao": "Venda rápida (17:34)",
+        "usuario": "guiadm",
+        "valor": 163.33
+      },
+      "-P7HUG6B-vcfj3S4f6M5": {
+        "data": "2026-11-25",
+        "hora": "08:35",
+        "observacao": "Venda rápida (08:35)",
+        "usuario": "guiadm",
+        "valor": 609.9
+      },
+      "-P7HUikcpxYjE8DWYpxN": {
+        "data": "2026-11-25",
+        "hora": "08:37",
+        "observacao": "Venda rápida (08:37)",
+        "usuario": "guiadm",
+        "valor": 49.95
+      },
+      "-P7HZAgPJZ-OnMDlJhFs": {
+        "data": "2026-11-25",
+        "hora": "08:56",
+        "observacao": "Venda rápida (08:56)",
+        "usuario": "guiadm",
+        "valor": 479.2
+      },
+      "-P7Ha6WQRuxn4xlMITcZ": {
+        "data": "2026-11-25",
+        "hora": "09:05",
+        "observacao": "Venda rápida (09:05)",
+        "usuario": "guiadm",
+        "valor": 681.8
+      },
+      "-P7Htl4XAATrtWBeyFbb": {
+        "data": "2026-11-25",
+        "hora": "10:31",
+        "observacao": "Venda rápida (10:31)",
+        "usuario": "guiadm",
+        "valor": 194.31
+      },
+      "-P7HtmQuLxnbPGHTOcDN": {
+        "data": "2026-11-25",
+        "hora": "10:31",
+        "observacao": "Venda rápida (10:31)",
+        "usuario": "guiadm",
+        "valor": 102.3
+      },
+      "-P7HtnazliezROcwoLhm": {
+        "data": "2026-11-25",
+        "hora": "10:31",
+        "observacao": "Venda rápida (10:31)",
+        "usuario": "guiadm",
+        "valor": 20.8
+      },
+      "-P7HxjU3ovcmdaFvZppJ": {
+        "data": "2026-11-25",
+        "hora": "10:48",
+        "observacao": "Venda rápida (10:48)",
+        "usuario": "guiadm",
+        "valor": 360.6
+      },
+      "-P7IGXhfsEScZx6Pxc5L": {
+        "data": "2026-11-25",
+        "hora": "12:14",
+        "observacao": "Venda rápida (12:14)",
+        "usuario": "guiadm",
+        "valor": 184.95
+      },
+      "-P7IGZhJXvYNFCvsNnm4": {
+        "data": "2026-11-25",
+        "hora": "12:15",
+        "observacao": "Venda rápida (12:15)",
+        "usuario": "guiadm",
+        "valor": 98.6
+      },
+      "-P7IG_MJD-RBPMUxmGOq": {
+        "data": "2026-11-25",
+        "hora": "12:15",
+        "observacao": "Venda rápida (12:15)",
+        "usuario": "guiadm",
+        "valor": 156.9
+      },
+      "-P7IJ9mu2REtbw0IAVTr": {
+        "data": "2026-11-25",
+        "hora": "12:26",
+        "observacao": "Venda rápida (12:26)",
+        "usuario": "guiadm",
+        "valor": 217.7
+      },
+      "-P7IqwPPlKhFrMxOxXcG": {
+        "data": "2026-11-25",
+        "hora": "14:58",
+        "observacao": "Venda rápida (14:58)",
+        "usuario": "guiadm",
+        "valor": 194.2
+      },
+      "-P7IyfUiHKr80lsDNmOG": {
+        "data": "2026-11-25",
+        "hora": "15:32",
+        "observacao": "Venda rápida (15:32)",
+        "usuario": "guiadm",
+        "valor": 135.8
+      },
+      "-P7IzeMDNGgJwmBfX8p2": {
+        "data": "2026-11-25",
+        "hora": "15:36",
+        "observacao": "Venda rápida (15:36)",
+        "usuario": "guiadm",
+        "valor": 51.16
+      },
+      "-P7J8k5h3-wFvo95hCky": {
+        "data": "2026-11-25",
+        "hora": "16:20",
+        "observacao": "Venda rápida (16:20)",
+        "usuario": "guiadm",
+        "valor": 558
+      },
+      "-P7JB8b9pfJgx1uS8X2I": {
+        "data": "2026-11-25",
+        "hora": "16:30",
+        "observacao": "Venda rápida (16:30)",
+        "usuario": "guiadm",
+        "valor": 239.76
+      },
+      "-P7JD6RTCnaPsGAlMx0c": {
+        "data": "2026-11-25",
+        "hora": "16:39",
+        "observacao": "Venda rápida (16:39)",
+        "usuario": "guiadm",
+        "valor": 167.79
+      },
+      "-P7JExnWq_eiZG7l3Ll-": {
+        "data": "2026-11-25",
+        "hora": "16:47",
+        "observacao": "Venda rápida (16:47)",
+        "usuario": "guiadm",
+        "valor": 93.8
+      },
+      "-P7JNM2sC7FaNLIi9eXw": {
+        "data": "2026-11-25",
+        "hora": "17:24",
+        "observacao": "Venda rápida (17:24)",
+        "usuario": "guiadm",
+        "valor": 210
+      },
+      "-P7JOCIRuFXeP83GJGTL": {
+        "data": "2026-11-25",
+        "hora": "17:28",
+        "observacao": "Venda rápida (17:28)",
+        "usuario": "guiadm",
+        "valor": 662.3
+      },
+      "-P7MYMEsbbt_9uPJX8Bw": {
+        "data": "2026-11-26",
+        "hora": "08:11",
+        "observacao": "Venda rápida (08:11)",
+        "usuario": "guiadm",
+        "valor": 258.3
+      },
+      "-P7MZ9M9xey_912GuPr4": {
+        "data": "2026-11-26",
+        "hora": "08:14",
+        "observacao": "Venda rápida (08:14)",
+        "usuario": "guiadm",
+        "valor": 257.7
+      },
+      "-P7Mc8crCbC9YjyDRzcy": {
+        "data": "2026-11-26",
+        "hora": "08:32",
+        "observacao": "Venda rápida (08:32)",
+        "usuario": "guiadm",
+        "valor": 831.67
+      },
+      "-P7MgdDI06aC-Oqkq3mA": {
+        "data": "2026-11-26",
+        "hora": "08:51",
+        "observacao": "Venda rápida (08:51)",
+        "usuario": "guiadm",
+        "valor": 54.9
+      },
+      "-P7MkHwM_ZOVq2rKqi2m": {
+        "data": "2026-11-26",
+        "hora": "09:07",
+        "observacao": "Venda rápida (09:07)",
+        "usuario": "guiadm",
+        "valor": 653.56
+      },
+      "-P7MoPVlZe5uk0u4d4Pa": {
+        "data": "2026-11-26",
+        "hora": "09:25",
+        "observacao": "Venda rápida (09:25)",
+        "usuario": "guiadm",
+        "valor": 79.9
+      },
+      "-P7MqXBZIBO75JhTPX7R": {
+        "data": "2026-11-26",
+        "hora": "09:35",
+        "observacao": "Venda rápida (09:35)",
+        "usuario": "guiadm",
+        "valor": 445.4
+      },
+      "-P7MtXq9CEios0_2YpDz": {
+        "data": "2026-11-26",
+        "hora": "09:48",
+        "observacao": "Venda rápida (09:48)",
+        "usuario": "guiadm",
+        "valor": 958.23
+      },
+      "-P7MvbYE0-u3ysgHsmht": {
+        "data": "2026-11-26",
+        "hora": "09:57",
+        "observacao": "Venda rápida (09:57)",
+        "usuario": "guiadm",
+        "valor": 290.8
+      },
+      "-P7MwbMLg1Iq6twjlUKz": {
+        "data": "2026-11-26",
+        "hora": "10:01",
+        "observacao": "Venda rápida (10:01)",
+        "usuario": "guiadm",
+        "valor": 604.81
+      },
+      "-P7MxTU8uiT7pFEhME_T": {
+        "data": "2026-11-26",
+        "hora": "10:05",
+        "observacao": "Venda rápida (10:05)",
+        "usuario": "guiadm",
+        "valor": 418.8
+      },
+      "-P7MzLbDzowV1AIAd8qi": {
+        "data": "2026-11-26",
+        "hora": "10:13",
+        "observacao": "Venda rápida (10:13)",
+        "usuario": "guiadm",
+        "valor": 1346.5
+      },
+      "-P7NE_03-13wHNwKE12a": {
+        "data": "2026-11-26",
+        "hora": "11:24",
+        "observacao": "Venda rápida (11:24)",
+        "usuario": "guiadm",
+        "valor": 129.33
+      },
+      "-P7NFZMnEvHIhBLlneqf": {
+        "data": "2026-11-26",
+        "hora": "11:28",
+        "observacao": "Venda rápida (11:28)",
+        "usuario": "guiadm",
+        "valor": 84.9
+      },
+      "-P7NIjHe44H3XLU7NAUG": {
+        "data": "2026-11-26",
+        "hora": "11:42",
+        "observacao": "Venda rápida (11:42)",
+        "usuario": "guiadm",
+        "valor": 244.59
+      },
+      "-P7NKG5-NpJ8i2-Mp9eU": {
+        "data": "2026-11-26",
+        "hora": "11:49",
+        "observacao": "Venda rápida (11:49)",
+        "usuario": "guiadm",
+        "valor": 86
+      },
+      "-P7NPrf9sa_PJvevH7XH": {
+        "data": "2026-11-26",
+        "hora": "12:13",
+        "observacao": "Venda rápida (12:13)",
+        "usuario": "guiadm",
+        "valor": 275
+      },
+      "-P7NtWwd7rWUhAcZgnlh": {
+        "data": "2026-11-26",
+        "hora": "14:27",
+        "observacao": "Venda rápida (14:27)",
+        "usuario": "guiadm",
+        "valor": 78.9
+      },
+      "-P7Nui9k_zf86aKG3_pG": {
+        "data": "2026-11-26",
+        "hora": "14:32",
+        "observacao": "Venda rápida (14:32)",
+        "usuario": "guiadm",
+        "valor": 118.74
+      },
+      "-P7Ny7_16GIwIyHRXxy3": {
+        "data": "2026-11-26",
+        "hora": "14:47",
+        "observacao": "Venda rápida (14:47)",
+        "usuario": "guiadm",
+        "valor": 457.48
+      },
+      "-P7NzdFESnl9v1o0YisC": {
+        "data": "2026-11-26",
+        "hora": "14:54",
+        "observacao": "Venda rápida (14:54)",
+        "usuario": "guiadm",
+        "valor": 219.6
+      },
+      "-P7OCG1BS_dlJ8Ge0dcB": {
+        "data": "2026-11-26",
+        "hora": "15:53",
+        "observacao": "Venda rápida (15:53)",
+        "usuario": "guiadm",
+        "valor": 119.6
+      },
+      "-P7OQd9IfidqZ4RESa6Q": {
+        "data": "2026-11-26",
+        "hora": "16:56",
+        "observacao": "Venda rápida (16:56)",
+        "usuario": "guiadm",
+        "valor": 175.87
+      },
+      "-P7OT9A30AROzk9S3liX": {
+        "data": "2026-11-26",
+        "hora": "17:07",
+        "observacao": "Venda rápida (17:07)",
+        "usuario": "guiadm",
+        "valor": 114.8
+      },
+      "-P7SMEl0wSipdikLoYo7": {
+        "data": "2026-11-27",
+        "hora": "11:16",
+        "observacao": "Venda rápida (11:16)",
+        "usuario": "samarete",
+        "valor": 21000
+      },
+      "-P7T5rn4kn7poFNazUCp": {
+        "data": "2026-11-27",
+        "hora": "14:44",
+        "observacao": "Venda rápida (14:44)",
+        "usuario": "guiadm",
+        "valor": 558.6
+      },
+      "-P7T5sSBdkUaWBtCmHHk": {
+        "data": "2026-11-27",
+        "hora": "14:44",
+        "observacao": "Venda rápida (14:44)",
+        "usuario": "guiadm",
+        "valor": 25.5
+      },
+      "-P7T5tIl6KnQKRnsNaO_": {
+        "data": "2026-11-27",
+        "hora": "14:44",
+        "observacao": "Venda rápida (14:44)",
+        "usuario": "guiadm",
+        "valor": 41.9
+      },
+      "-P7T5u9Ca3mKWHUBXQ-o": {
+        "data": "2026-11-27",
+        "hora": "14:44",
+        "observacao": "Venda rápida (14:44)",
+        "usuario": "guiadm",
+        "valor": 509.07
+      },
+      "-P7T5vhsLr9nlS28gyy_": {
+        "data": "2026-11-27",
+        "hora": "14:44",
+        "observacao": "Venda rápida (14:44)",
+        "usuario": "guiadm",
+        "valor": 850.21
+      },
+      "-P7T5wYiCIJZPFoGZqii": {
+        "data": "2026-11-27",
+        "hora": "14:44",
+        "observacao": "Venda rápida (14:44)",
+        "usuario": "guiadm",
+        "valor": 258.1
+      },
+      "-P7T5yZHo8HNifXNlvtZ": {
+        "data": "2026-11-27",
+        "hora": "14:44",
+        "observacao": "Venda rápida (14:44)",
+        "usuario": "guiadm",
+        "valor": 255.1
+      },
+      "-P7T5zLkK425rgpn-nZd": {
+        "data": "2026-11-27",
+        "hora": "14:44",
+        "observacao": "Venda rápida (14:44)",
+        "usuario": "guiadm",
+        "valor": 129.76
+      },
+      "-P7T6-G49i0UGHGtK47h": {
+        "data": "2026-11-27",
+        "hora": "14:44",
+        "observacao": "Venda rápida (14:44)",
+        "usuario": "guiadm",
+        "valor": 112.49
+      },
+      "-P7T60P2njIM5afMKJEC": {
+        "data": "2026-11-27",
+        "hora": "14:44",
+        "observacao": "Venda rápida (14:44)",
+        "usuario": "guiadm",
+        "valor": 1033.94
+      },
+      "-P7T61L1bhjVb2pus1sn": {
+        "data": "2026-11-27",
+        "hora": "14:44",
+        "observacao": "Venda rápida (14:44)",
+        "usuario": "guiadm",
+        "valor": 136.9
+      },
+      "-P7T624TF2rnpPl6qf0i": {
+        "data": "2026-11-27",
+        "hora": "14:44",
+        "observacao": "Venda rápida (14:44)",
+        "usuario": "guiadm",
+        "valor": 179.8
+      },
+      "-P7T63fuYKSF68Uv94GC": {
+        "data": "2026-11-27",
+        "hora": "14:45",
+        "observacao": "Venda rápida (14:45)",
+        "usuario": "guiadm",
+        "valor": 289.9
+      },
+      "-P7T6bFm7UiFhD8bz8UN": {
+        "data": "2026-11-27",
+        "hora": "14:47",
+        "observacao": "Venda rápida (14:47)",
+        "usuario": "guiadm",
+        "valor": 1006.87
+      },
+      "-P7T6cCNhI_zvJbnmDFS": {
+        "data": "2026-11-27",
+        "hora": "14:47",
+        "observacao": "Venda rápida (14:47)",
+        "usuario": "guiadm",
+        "valor": 518.75
+      },
+      "-P7T6dE851YUUulN9AIT": {
+        "data": "2026-11-27",
+        "hora": "14:47",
+        "observacao": "Venda rápida (14:47)",
+        "usuario": "guiadm",
+        "valor": 232.89999999999998
+      },
+      "-P7T6e-55XXtaR5dWV2y": {
+        "data": "2026-11-27",
+        "hora": "14:47",
+        "observacao": "Venda rápida (14:47)",
+        "usuario": "guiadm",
+        "valor": 123.9
+      },
+      "-P7T6ehXllHtxQtLLaxn": {
+        "data": "2026-11-27",
+        "hora": "14:47",
+        "observacao": "Venda rápida (14:47)",
+        "usuario": "guiadm",
+        "valor": 199.8
+      },
+      "-P7T6gpcgQpkzTHSFXV2": {
+        "data": "2026-11-27",
+        "hora": "14:47",
+        "observacao": "Venda rápida (14:47)",
+        "usuario": "guiadm",
+        "valor": 273.88
+      },
+      "-P7T87QKFDw14UBSmkqo": {
+        "data": "2026-11-27",
+        "hora": "14:53",
+        "observacao": "Venda rápida (14:53)",
+        "usuario": "guiadm",
+        "valor": 285.83
+      },
+      "-P7TGzAcDY4PHXhp8qur": {
+        "data": "2026-11-27",
+        "hora": "15:32",
+        "observacao": "Venda rápida (15:32)",
+        "usuario": "guiadm",
+        "valor": 638.64
+      },
+      "-P7TN_8Fmx-MBBtq6vPp": {
+        "data": "2026-11-27",
+        "hora": "16:01",
+        "observacao": "Venda rápida (16:01)",
+        "usuario": "guiadm",
+        "valor": 799
+      },
+      "-P7TYjZh_Sl8iC-Y0bhz": {
+        "data": "2026-11-27",
+        "hora": "16:50",
+        "observacao": "Venda rápida (16:50)",
+        "usuario": "guiadm",
+        "valor": 1443.3
+      },
+      "-P7TZNRAahQdSamkfwOX": {
+        "data": "2026-11-27",
+        "hora": "16:53",
+        "observacao": "Venda rápida (16:53)",
+        "usuario": "guiadm",
+        "valor": 177.84
+      },
+      "-P7WriDfbYBa7W_n6eUY": {
+        "data": "2026-11-28",
+        "hora": "08:16",
+        "observacao": "Venda rápida (08:16)",
+        "usuario": "guiadm",
+        "valor": 330.8
+      },
+      "-P7WseRdV0cRQ4KG8-F3": {
+        "data": "2026-11-28",
+        "hora": "08:20",
+        "observacao": "Venda rápida (08:20)",
+        "usuario": "guiadm",
+        "valor": 419
+      },
+      "-P7X11NC8uiS-I0Nnh2I": {
+        "data": "2026-11-28",
+        "hora": "09:01",
+        "observacao": "Venda rápida (09:01)",
+        "usuario": "guiadm",
+        "valor": 162
+      },
+      "-P7X9Ktv_6TTiVZ-cxvJ": {
+        "data": "2026-11-28",
+        "hora": "09:37",
+        "observacao": "Venda rápida (09:37)",
+        "usuario": "guiadm",
+        "valor": 604.3
+      },
+      "-P7gGz8ov_fWjxn3vH3o": {
+        "data": "2026-11-30",
+        "hora": "08:47",
+        "observacao": "Venda rápida (08:47)",
+        "usuario": "guiadm",
+        "valor": 91
+      },
+      "-P7gI5Kytmax9OyxwnDk": {
+        "data": "2026-11-30",
+        "hora": "08:52",
+        "observacao": "Venda rápida (08:52)",
+        "usuario": "guiadm",
+        "valor": 139.9
+      },
+      "-P7gPzI65CZU7zB7d3l2": {
+        "data": "2026-11-30",
+        "hora": "09:26",
+        "observacao": "Venda rápida (09:26)",
+        "usuario": "guiadm",
+        "valor": 176.69
+      },
+      "-P7gUz9Cmd69_wKFkDT4": {
+        "data": "2026-11-30",
+        "hora": "09:48",
+        "observacao": "Venda rápida (09:48)",
+        "usuario": "guiadm",
+        "valor": 527.08
+      },
+      "-P7gW5Zcd1wQqSIRxewc": {
+        "data": "2026-11-30",
+        "hora": "09:53",
+        "observacao": "Venda rápida (09:53)",
+        "usuario": "guiadm",
+        "valor": 585.1
+      },
+      "-P7gdeBmBusxbsRak9sw": {
+        "data": "2026-11-30",
+        "hora": "10:30",
+        "observacao": "Venda rápida (10:30)",
+        "usuario": "guiadm",
+        "valor": 465.87
+      },
+      "-P7giwDap6EL8cGLln3U": {
+        "data": "2026-11-30",
+        "hora": "10:53",
+        "observacao": "Venda rápida (10:53)",
+        "usuario": "guiadm",
+        "valor": 129
+      },
+      "-P7gmxlIlYuN3vHh2ika": {
+        "data": "2026-11-30",
+        "hora": "11:11",
+        "observacao": "Venda rápida (11:11)",
+        "usuario": "guiadm",
+        "valor": 192.1
+      },
+      "-P7goOAUkjnWXQVxSYjJ": {
+        "data": "2026-11-30",
+        "hora": "11:17",
+        "observacao": "Venda rápida (11:17)",
+        "usuario": "guiadm",
+        "valor": 728.3
+      },
+      "-P7gqNYZ323Vsh5Gf06_": {
+        "data": "2026-11-30",
+        "hora": "11:26",
+        "observacao": "Venda rápida (11:26)",
+        "usuario": "guiadm",
+        "valor": 191.39
+      },
+      "-P7gqxRaoiCGu5DGPhT2": {
+        "data": "2026-11-30",
+        "hora": "11:28",
+        "observacao": "Venda rápida (11:28)",
+        "usuario": "guiadm",
+        "valor": 395.67
+      },
+      "-P7hXmPE1aTFNv5eOVaQ": {
+        "data": "2026-11-30",
+        "hora": "14:40",
+        "observacao": "Venda rápida (14:40)",
+        "usuario": "guiadm",
+        "valor": 179
+      },
+      "-P7hXpZG-P6nEuakyP2_": {
+        "data": "2026-11-30",
+        "hora": "14:40",
+        "observacao": "Venda rápida (14:40)",
+        "usuario": "guiadm",
+        "valor": 187.2
+      },
+      "-P7haV3n3t2rBEsrrF4G": {
+        "data": "2026-11-30",
+        "hora": "14:56",
+        "observacao": "Venda rápida (14:56)",
+        "usuario": "guiadm",
+        "valor": 164.7
+      },
+      "-P7hrEJ24qmrmxveqr-o": {
+        "data": "2026-11-30",
+        "hora": "16:09",
+        "observacao": "Venda rápida (16:09)",
+        "usuario": "guiadm",
+        "valor": 283.4
+      },
+      "-P7hsaGsANUh94-3qYJz": {
+        "data": "2026-11-30",
+        "hora": "16:15",
+        "observacao": "Venda rápida (16:15)",
+        "usuario": "guiadm",
+        "valor": 1759.5
+      },
+      "-P7husVL4UNK5u7twoEF": {
+        "data": "2026-11-30",
+        "hora": "16:25",
+        "observacao": "Venda rápida (16:25)",
+        "usuario": "guiadm",
+        "valor": 293.68
+      },
+      "-P7i0Vc5ZWI25l4EAMqo": {
+        "data": "2026-11-30",
+        "hora": "16:54",
+        "observacao": "Venda rápida (16:54)",
+        "usuario": "guiadm",
+        "valor": 541.3
+      },
+      "-P7i0gCIzIG3bqhM9Ci_": {
+        "data": "2026-11-30",
+        "hora": "16:55",
+        "observacao": "Venda rápida (16:55)",
+        "usuario": "guiadm",
+        "valor": 613.21
+      },
+      "-P7i14hdw2WJF7--R8Hf": {
+        "data": "2026-11-30",
+        "hora": "16:57",
+        "observacao": "Venda rápida (16:57)",
+        "usuario": "guiadm",
+        "valor": 334.8
+      },
+      "-P7i44lPqe25gSxces4s": {
+        "data": "2026-11-30",
+        "hora": "17:10",
+        "observacao": "Venda rápida (17:10)",
+        "usuario": "guiadm",
+        "valor": 288.9
+      },
+      "-P7i5arYX1KZAUnrR4a8": {
+        "data": "2026-11-30",
+        "hora": "17:16",
+        "observacao": "Venda rápida (17:16)",
+        "usuario": "guiadm",
+        "valor": 3664
+      },
+      "-P7i7NpJe5Cl5EB_lp5E": {
+        "data": "2026-11-30",
+        "hora": "17:24",
+        "observacao": "Venda rápida (17:24)",
+        "usuario": "guiadm",
+        "valor": 61.15
+      },
+      "-P7i9I6J-os6OfKLrMGt": {
+        "data": "2026-11-30",
+        "hora": "17:33",
+        "observacao": "Venda rápida (17:33)",
+        "usuario": "guiadm",
+        "valor": 437.77
+      },
+      "-P7iA8qDpLIbjL1h8idT": {
+        "data": "2026-11-30",
+        "hora": "17:36",
+        "observacao": "Venda rápida (17:36)",
+        "usuario": "guiadm",
+        "valor": 486.2
+      },
+      "-P7iCtCjYUqErpOl5jCc": {
+        "data": "2026-11-30",
+        "hora": "17:48",
+        "observacao": "Venda rápida (17:48)",
+        "usuario": "guiadm",
+        "valor": 107.8
+      },
+      "-P7iDZYc_lUJXHpvc-r3": {
+        "data": "2026-11-30",
+        "hora": "17:51",
+        "observacao": "Venda rápida (17:51)",
+        "usuario": "guiadm",
+        "valor": 290.87
+      },
+      "-P7iGjRanh72zOLaKTmB": {
+        "data": "2026-11-30",
+        "hora": "18:05",
+        "observacao": "Venda rápida (18:05)",
+        "usuario": "guiadm",
+        "valor": 252.82
+      },
+      "-P7iGk2Ccl3Fn0y1aKNj": {
+        "data": "2026-11-30",
+        "hora": "18:05",
+        "observacao": "Venda rápida (18:05)",
+        "usuario": "guiadm",
+        "valor": 700
+      },
+      "-P7lTCGTXTwvQv_DJm4A": {
+        "data": "2026-12-01",
+        "hora": "08:58",
+        "observacao": "Venda rápida (08:58)",
+        "usuario": "guiadm",
+        "valor": 213.8
+      },
+      "-P7lTDbsbSpMFgHpxA90": {
+        "data": "2026-12-01",
+        "hora": "08:58",
+        "observacao": "Venda rápida (08:58)",
+        "usuario": "guiadm",
+        "valor": 449.4
+      },
+      "-P7laV2TXfZXIw2FctyG": {
+        "data": "2026-12-01",
+        "hora": "09:35",
+        "observacao": "Venda rápida (09:35)",
+        "usuario": "guiadm",
+        "valor": 358.8
+      },
+      "-P7lcbDL2dKJCyvSb3rb": {
+        "data": "2026-12-01",
+        "hora": "09:44",
+        "observacao": "Venda rápida (09:44)",
+        "usuario": "guiadm",
+        "valor": 329.8
+      },
+      "-P7ldJpQSa9rB36mkbkS": {
+        "data": "2026-12-01",
+        "hora": "09:47",
+        "observacao": "Venda rápida (09:47)",
+        "usuario": "guiadm",
+        "valor": 233.25
+      },
+      "-P7leDLCRJ8v8ju-WzVZ": {
+        "data": "2026-12-01",
+        "hora": "09:51",
+        "observacao": "Venda rápida (09:51)",
+        "usuario": "guiadm",
+        "valor": 194.52
+      },
+      "-P7ljgUp6mnvRYEawiDL": {
+        "data": "2026-12-01",
+        "hora": "10:15",
+        "observacao": "Venda rápida (10:15)",
+        "usuario": "guiadm",
+        "valor": 143.6
+      },
+      "-P7lva2nt0mGc57t1jao": {
+        "data": "2026-12-01",
+        "hora": "11:07",
+        "observacao": "Venda rápida (11:07)",
+        "usuario": "guiadm",
+        "valor": 1561.6
+      },
+      "-P7m5CDsojN3EP-r3vIm": {
+        "data": "2026-12-01",
+        "hora": "11:53",
+        "observacao": "Venda rápida (11:53)",
+        "usuario": "guiadm",
+        "valor": 582.31
+      },
+      "-P7m8E2nPAVxd6tfyuix": {
+        "data": "2026-12-01",
+        "hora": "12:06",
+        "observacao": "Venda rápida (12:06)",
+        "usuario": "guiadm",
+        "valor": 494.8
+      },
+      "-P7m8FA8MdYRT08IuKmp": {
+        "data": "2026-12-01",
+        "hora": "12:06",
+        "observacao": "Venda rápida (12:06)",
+        "usuario": "guiadm",
+        "valor": 387.3
+      },
+      "-P7m9YqZ9gU2e3HXgh_Y": {
+        "data": "2026-12-01",
+        "hora": "12:12",
+        "observacao": "Venda rápida (12:12)",
+        "usuario": "guiadm",
+        "valor": 445.46
+      },
+      "-P7mCJIEw2swC28IY-VE": {
+        "data": "2026-12-01",
+        "hora": "12:24",
+        "observacao": "Venda rápida (12:24)",
+        "usuario": "guiadm",
+        "valor": 115.2
+      },
+      "-P7n371akoBH0ocQfcOe": {
+        "data": "2026-12-01",
+        "hora": "16:24",
+        "observacao": "Venda rápida (16:24)",
+        "usuario": "guiadm",
+        "valor": 97.8
+      },
+      "-P7nAapwXHiMucn_lIHa": {
+        "data": "2026-12-01",
+        "hora": "16:56",
+        "observacao": "Venda rápida (16:56)",
+        "usuario": "guiadm",
+        "valor": 553.73
+      },
+      "-P7nAeu5cUvP1A1V8m0A": {
+        "data": "2026-12-01",
+        "hora": "16:57",
+        "observacao": "Venda rápida (16:57)",
+        "usuario": "guiadm",
+        "valor": 304.25
+      },
+      "-P7nFGQoMn2gL--4Ny3G": {
+        "data": "2026-12-01",
+        "hora": "17:17",
+        "observacao": "Venda rápida (17:17)",
+        "usuario": "guiadm",
+        "valor": 82.8
+      },
+      "-P7nJl3XPbtEwMJx_B5q": {
+        "data": "2026-12-01",
+        "hora": "17:36",
+        "observacao": "Venda rápida (17:36)",
+        "usuario": "guiadm",
+        "valor": 103.8
+      },
+      "-P7nKBcUFAhjzWn6Ba7o": {
+        "data": "2026-12-01",
+        "hora": "17:38",
+        "observacao": "Venda rápida (17:38)",
+        "usuario": "guiadm",
+        "valor": 44.5
+      },
+      "-P7qVk8hrNZqVwrZGWIL": {
+        "data": "2026-12-02",
+        "hora": "08:28",
+        "observacao": "Venda rápida (08:28)",
+        "usuario": "guiadm",
+        "valor": 339.7
+      },
+      "-P7q_8gfYvohhns5PYpm": {
+        "data": "2026-12-02",
+        "hora": "08:47",
+        "observacao": "Venda rápida (08:47)",
+        "usuario": "guiadm",
+        "valor": 200
+      },
+      "-P7q_9igmyivyiJasOaN": {
+        "data": "2026-12-02",
+        "hora": "08:47",
+        "observacao": "Venda rápida (08:47)",
+        "usuario": "guiadm",
+        "valor": 327.3
+      },
+      "-P7qj4WP3W7njoNYFo71": {
+        "data": "2026-12-02",
+        "hora": "09:30",
+        "observacao": "Venda rápida (09:30)",
+        "usuario": "guiadm",
+        "valor": 164.9
+      },
+      "-P7qmANh_16FlR_nwTqc": {
+        "data": "2026-12-02",
+        "hora": "09:44",
+        "observacao": "Venda rápida (09:44)",
+        "usuario": "guiadm",
+        "valor": 862
+      },
+      "-P7qnL6KYUsZ2UpGUa6l": {
+        "data": "2026-12-02",
+        "hora": "09:49",
+        "observacao": "Editado às 10:35",
+        "usuario": "guiadm",
+        "valor": 200
+      },
+      "-P7qxzMoGPcNZwe4IbCW": {
+        "data": "2026-12-02",
+        "hora": "10:35",
+        "observacao": "Lançamento (10:35)",
+        "usuario": "guiadm",
+        "valor": 97.8
+      },
+      "-P7r2AFe6-pn4MQ-LcyZ": {
+        "data": "2026-12-02",
+        "hora": "10:58",
+        "observacao": "Lançamento (10:58)",
+        "usuario": "guiadm",
+        "valor": 83.7
+      },
+      "-P7r3mXqs8ZPf7QJwLRY": {
+        "data": "2026-12-02",
+        "hora": "11:05",
+        "observacao": "Editado às 11:18",
+        "usuario": "guiadm",
+        "valor": 521.6
+      },
+      "-P7rCvWL3G9Qt_ZE-BOL": {
+        "data": "2026-12-02",
+        "hora": "11:45",
+        "observacao": "Lançamento (11:45)",
+        "usuario": "guiadm",
+        "valor": 266.3
+      },
+      "-P7rrLRLYL3SG1H4Jk_x": {
+        "data": "2026-12-02",
+        "hora": "14:46",
+        "observacao": "Editado às 16:44",
+        "usuario": "guiadm",
+        "valor": 2818.5
+      },
+      "-P7rshm1UyKyzCnOrQ6Z": {
+        "data": "2026-12-02",
+        "hora": "14:52",
+        "observacao": "Lançamento (14:52)",
+        "usuario": "guiadm",
+        "valor": 286.4
+      },
+      "-P7rv6FWySrmJmuzNuUw": {
+        "data": "2026-12-02",
+        "hora": "15:02",
+        "observacao": "Lançamento (15:02)",
+        "usuario": "guiadm",
+        "valor": 197.5
+      },
+      "-P7rvJIk6gZDEEJIrFZK": {
+        "data": "2026-12-02",
+        "hora": "15:03",
+        "observacao": "Lançamento (15:03)",
+        "usuario": "guiadm",
+        "valor": 1300.3
+      },
+      "-P7rwBKcpXSJYwFOBtP_": {
+        "data": "2026-12-02",
+        "hora": "15:07",
+        "observacao": "Lançamento (15:07)",
+        "usuario": "guiadm",
+        "valor": 108.9
+      },
+      "-P7s5pb4IcDHKIuvqhu5": {
+        "data": "2026-12-02",
+        "hora": "15:54",
+        "observacao": "Lançamento (15:54)",
+        "usuario": "guiadm",
+        "valor": 108.31
+      },
+      "-P7sK5IDdst6wa9qBlEC": {
+        "data": "2026-12-02",
+        "hora": "16:56",
+        "observacao": "Lançamento (16:56)",
+        "usuario": "guiadm",
+        "valor": 954.6
+      },
+      "-P7sNTVJdzeV-UjTqN5k": {
+        "data": "2026-12-02",
+        "hora": "17:11",
+        "observacao": "Lançamento (17:11)",
+        "usuario": "guiadm",
+        "valor": 1412
+      },
+      "-P7vae2c5sHf1BX2Ov34": {
+        "data": "2026-12-03",
+        "hora": "08:11",
+        "observacao": "Lançamento (08:11)",
+        "usuario": "guiadm",
+        "valor": 107.7
+      },
+      "-P7vlICHgJ_Pyp_ssCHF": {
+        "data": "2026-12-03",
+        "hora": "08:58",
+        "observacao": "Lançamento (08:58)",
+        "usuario": "guiadm",
+        "valor": 166.49
+      },
+      "-P7w5oUDdN66vgTCE4WM": {
+        "data": "2026-12-03",
+        "hora": "10:32",
+        "observacao": "Editado às 10:32",
+        "usuario": "guiadm",
+        "valor": 17.5
+      },
+      "-P7w5rVAMUUS7ecA3B4e": {
+        "data": "2026-12-03",
+        "hora": "10:32",
+        "observacao": "Lançamento (10:32)",
+        "usuario": "guiadm",
+        "valor": 87.75
+      },
+      "-P7w5sLvWVBM38iQzbS3": {
+        "data": "2026-12-03",
+        "hora": "10:32",
+        "observacao": "Lançamento (10:32)",
+        "usuario": "guiadm",
+        "valor": 107.8
+      },
+      "-P7w5t897va0cSZ_9WHp": {
+        "data": "2026-12-03",
+        "hora": "10:32",
+        "observacao": "Lançamento (10:32)",
+        "usuario": "guiadm",
+        "valor": 885.62
+      },
+      "-P7w5tuWcuGsa59Nmsdf": {
+        "data": "2026-12-03",
+        "hora": "10:32",
+        "observacao": "Lançamento (10:32)",
+        "usuario": "guiadm",
+        "valor": 293.5
+      },
+      "-P7wDlYCM6F5dv_ZqS6-": {
+        "data": "2026-12-03",
+        "hora": "11:07",
+        "observacao": "Lançamento (11:07)",
+        "usuario": "guiadm",
+        "valor": 135
+      },
+      "-P7wDmMxIesm_oUTflof": {
+        "data": "2026-12-03",
+        "hora": "11:07",
+        "observacao": "Lançamento (11:07)",
+        "usuario": "guiadm",
+        "valor": 88.92
+      },
+      "-P7wDnXDqqWECJIXBXLO": {
+        "data": "2026-12-03",
+        "hora": "11:07",
+        "observacao": "Lançamento (11:07)",
+        "usuario": "guiadm",
+        "valor": 117.8
+      },
+      "-P7wOhXlBly6p_lIiD3z": {
+        "data": "2026-12-03",
+        "hora": "11:55",
+        "observacao": "Lançamento (11:55)",
+        "usuario": "guiadm",
+        "valor": 44.6
+      },
+      "-P7wOiaR5suc1AiV-JM9": {
+        "data": "2026-12-03",
+        "hora": "11:55",
+        "observacao": "Lançamento (11:55)",
+        "usuario": "guiadm",
+        "valor": 50
+      },
+      "-P7wOlWNbuXfgD4y4Z2N": {
+        "data": "2026-12-03",
+        "hora": "11:55",
+        "observacao": "Lançamento (11:55)",
+        "usuario": "guiadm",
+        "valor": 955
+      },
+      "-P7wwWdQ1KsUa-R5Rfwg": {
+        "data": "2026-12-03",
+        "hora": "14:27",
+        "observacao": "Lançamento (14:27)",
+        "usuario": "guiadm",
+        "valor": 615.8
+      },
+      "-P7x08dBYd7z3QGdpbfx": {
+        "data": "2026-12-03",
+        "hora": "14:47",
+        "observacao": "Lançamento (14:47)",
+        "usuario": "guiadm",
+        "valor": 262.85
+      },
+      "-P7x09vuBc3wTpdV3RD1": {
+        "data": "2026-12-03",
+        "hora": "14:47",
+        "observacao": "Lançamento (14:47)",
+        "usuario": "guiadm",
+        "valor": 105.3
+      },
+      "-P7x4cd2tScGILPlEmz_": {
+        "data": "2026-12-03",
+        "hora": "15:06",
+        "observacao": "Lançamento (15:06)",
+        "usuario": "guiadm",
+        "valor": 586
+      },
+      "-P7xDgH69kB7WeCRVOFU": {
+        "data": "2026-12-03",
+        "hora": "15:46",
+        "observacao": "Lançamento (15:46)",
+        "usuario": "guiadm",
+        "valor": 237
+      },
+      "-P7xJfJSTDn8LyaNFyeE": {
+        "data": "2026-12-03",
+        "hora": "16:12",
+        "observacao": "Editado às 10:02",
+        "usuario": "guiadm",
+        "valor": 111.5
+      },
+      "-P7xL0cW3UjYGKrHigou": {
+        "data": "2026-12-03",
+        "hora": "16:18",
+        "observacao": "Lançamento (16:18)",
+        "usuario": "guiadm",
+        "valor": 246.8
+      },
+      "-P7xNzoXeevp15ubrTQq": {
+        "data": "2026-12-03",
+        "hora": "16:31",
+        "observacao": "Lançamento (16:31)",
+        "usuario": "guiadm",
+        "valor": 3380
+      },
+      "-P7xTYfSyRj20Bc1rXGd": {
+        "data": "2026-12-03",
+        "hora": "16:55",
+        "observacao": "Lançamento (16:55)",
+        "usuario": "guiadm",
+        "valor": 57.68
+      },
+      "-P7xdvWbFObaDqz7ZzvY": {
+        "data": "2026-12-03",
+        "hora": "17:45",
+        "observacao": "Lançamento (17:45)",
+        "usuario": "guiadm",
+        "valor": 160
+      },
+      "-P7xf3JuGjSIbrMyAn4z": {
+        "data": "2026-12-03",
+        "hora": "17:50",
+        "observacao": "Lançamento (17:50)",
+        "usuario": "guiadm",
+        "valor": 157.3
+      },
+      "-P7xgrQ6yEA8rpwQMZOw": {
+        "data": "2026-12-03",
+        "hora": "17:58",
+        "observacao": "Lançamento (17:58)",
+        "usuario": "guiadm",
+        "valor": 79.5
+      },
+      "-P8-k7HnFn6q4r5UHDy7": {
+        "data": "2026-12-04",
+        "hora": "08:11",
+        "observacao": "Lançamento (08:11)",
+        "usuario": "guiadm",
+        "valor": 78.8
+      },
+      "-P8-k7xvU-eECfYehgyB": {
+        "data": "2026-12-04",
+        "hora": "08:11",
+        "observacao": "Lançamento (08:11)",
+        "usuario": "guiadm",
+        "valor": 32.65
+      },
+      "-P8-ldKHuTmVPsMq125e": {
+        "data": "2026-12-04",
+        "hora": "08:18",
+        "observacao": "Lançamento (08:18)",
+        "usuario": "guiadm",
+        "valor": 181.3
+      },
+      "-P8-ou6EKaLBl_mhJyxo": {
+        "data": "2026-12-04",
+        "hora": "08:32",
+        "observacao": "Lançamento (08:32)",
+        "usuario": "guiadm",
+        "valor": 394.7
+      },
+      "-P8-wWKh7ZzawdK-Ecl8": {
+        "data": "2026-12-04",
+        "hora": "09:05",
+        "observacao": "Editado às 11:48",
+        "usuario": "guiadm",
+        "valor": 1714.8
+      },
+      "-P800jkjhEfSh2VYywxm": {
+        "data": "2026-12-04",
+        "hora": "09:28",
+        "observacao": "Lançamento (09:28)",
+        "usuario": "guiadm",
+        "valor": 365.8
+      },
+      "-P803GRM5nbpKCr8GfTe": {
+        "data": "2026-12-04",
+        "hora": "09:39",
+        "observacao": "Lançamento (09:39)",
+        "usuario": "guiadm",
+        "valor": 347.1
+      },
+      "-P804znktTqK_aTCd2gr": {
+        "data": "2026-12-04",
+        "hora": "09:47",
+        "observacao": "Lançamento (09:47)",
+        "usuario": "guiadm",
+        "valor": 94.9
+      },
+      "-P80BBny1Z2f4RS5AJbU": {
+        "data": "2026-12-04",
+        "hora": "10:14",
+        "observacao": "Lançamento (10:14)",
+        "usuario": "guiadm",
+        "valor": 279
+      },
+      "-P80ImGd9WJ8OCzNPwyM": {
+        "data": "2026-12-04",
+        "hora": "10:47",
+        "observacao": "Lançamento (10:47)",
+        "usuario": "guiadm",
+        "valor": 910.5
+      },
+      "-P80JotwRBWSfS6gvwZZ": {
+        "data": "2026-12-04",
+        "hora": "10:51",
+        "observacao": "Lançamento (10:51)",
+        "usuario": "guiadm",
+        "valor": 136.92
+      },
+      "-P80QtFLCQb0STN4HoNI": {
+        "data": "2026-12-04",
+        "hora": "11:22",
+        "observacao": "Lançamento (11:22)",
+        "usuario": "guiadm",
+        "valor": 29.9
+      },
+      "-P80SBN6ObRKfkU9dHXj": {
+        "data": "2026-12-04",
+        "hora": "11:28",
+        "observacao": "Lançamento (11:28)",
+        "usuario": "guiadm",
+        "valor": 320.42
+      },
+      "-P80ULMBFtq_8FHU7JVF": {
+        "data": "2026-12-04",
+        "hora": "11:37",
+        "observacao": "Lançamento (11:37)",
+        "usuario": "guiadm",
+        "valor": 4
+      },
+      "-P80XYg5Zyh-dt2wx-qR": {
+        "data": "2026-12-04",
+        "hora": "11:51",
+        "observacao": "Lançamento (11:51)",
+        "usuario": "guiadm",
+        "valor": 50
+      },
+      "-P81ACcgjMijgrbyWiyb": {
+        "data": "2026-12-04",
+        "hora": "14:49",
+        "observacao": "Lançamento (14:49)",
+        "usuario": "guiadm",
+        "valor": 93.5
+      },
+      "-P81HzStcbjz3tmKDLu9": {
+        "data": "2026-12-04",
+        "hora": "15:23",
+        "observacao": "Lançamento (15:23)",
+        "usuario": "guiadm",
+        "valor": 107.4
+      },
+      "-P81dvH4C_zMjuHNGZt9": {
+        "data": "2026-12-04",
+        "hora": "17:03",
+        "observacao": "Lançamento (17:03)",
+        "usuario": "guiadm",
+        "valor": 120
+      },
+      "-P81mH8wdlj4S3WNsfkb": {
+        "data": "2026-12-04",
+        "hora": "17:40",
+        "observacao": "Editado às 17:40",
+        "usuario": "guiadm",
+        "valor": 32.7
+      },
+      "init_2026_01": {
+        "data": "2026-01-31",
+        "hora": "18:00",
+        "observacao": "Fechamento Janeiro/2026",
+        "usuario": "guiadm",
+        "valor": 117343.52
+      },
+      "init_2026_02": {
+        "data": "2026-02-28",
+        "hora": "18:00",
+        "observacao": "Fechamento Fevereiro/2026",
+        "usuario": "guiadm",
+        "valor": 102232.69
+      },
+      "init_2026_03": {
+        "data": "2026-03-31",
+        "hora": "18:00",
+        "observacao": "Fechamento Março/2026",
+        "usuario": "guiadm",
+        "valor": 121330
+      },
+      "init_2026_04": {
+        "data": "2026-04-30",
+        "hora": "18:00",
+        "observacao": "Fechamento Abril/2026",
+        "usuario": "guiadm",
+        "valor": 137153.08
+      },
+      "init_2026_05": {
+        "data": "2026-05-31",
+        "hora": "18:00",
+        "observacao": "Fechamento Maio/2026",
+        "usuario": "guiadm",
+        "valor": 107225.29
+      },
+      "init_2026_06": {
+        "data": "2026-06-30",
+        "hora": "18:00",
+        "observacao": "Fechamento Junho/2026",
+        "usuario": "guiadm",
+        "valor": 136796.42
+      },
+      "init_2026_07": {
+        "data": "2026-07-31",
+        "hora": "18:00",
+        "observacao": "Fechamento Julho/2026",
+        "usuario": "guiadm",
+        "valor": 148812.13
+      },
+      "init_2026_08": {
+        "data": "2026-08-31",
+        "hora": "18:00",
+        "observacao": "Fechamento Agosto/2026",
+        "usuario": "guiadm",
+        "valor": 152361.81
+      },
+      "init_2026_09": {
+        "data": "2026-09-30",
+        "hora": "18:00",
+        "observacao": "Fechamento Setembro/2026",
+        "usuario": "guiadm",
+        "valor": 201982.79
+      },
+      "init_2026_10": {
+        "data": "2026-10-31",
+        "hora": "18:00",
+        "observacao": "Fechamento Outubro/2026",
+        "usuario": "guiadm",
+        "valor": 178483.27
+      },
+      "init_2026_11": {
+        "data": "2026-11-17",
+        "hora": "12:00",
+        "observacao": "Acumulado Parcial Novembro/2026",
+        "usuario": "guiadm",
+        "valor": 81636.4
+      }
+    }
+  }
+}
