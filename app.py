@@ -8,17 +8,20 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from firebase_db import (
+    CAMINHO_JSON,
     NOMES_MESES,
     USUARIOS,
     agora_brasil,
     calcular_comissao,
     carregar_dados_firebase,
     editar_venda_firebase,
+    enviar_json_github,
     excluir_venda_firebase,
     formatar_brl,
     registrar_venda_rapida,
     salvar_folgas_firebase,
     salvar_meta_firebase,
+    status_sync_github_configurado,
 )
 from styles import aplicar_estilo_avancado
 
@@ -144,6 +147,7 @@ def app_principal():
     nome_dia_hoje = dias_semana_pt[hoje_date.weekday()]
 
     df_v, df_m, folgas_por_mes, conectado_firebase = carregar_dados_firebase()
+    sync_ativo = status_sync_github_configurado()
 
     meses_base = set(df_m["ano_mes"].tolist() + df_v["ano_mes"].tolist())
     meses_base.add(mes_atual_str)
@@ -158,10 +162,10 @@ def app_principal():
         st.markdown(f"### 👤 {info_user['label']}")
         st.caption(f"Perfil: **{'Administrador' if eh_admin else 'Vendedora'}**")
 
-        if conectado_firebase:
-            st.success("🟢 Firebase sincronizado")
+        if sync_ativo:
+            st.success("🟢 Auto-sync GitHub ativo")
         else:
-            st.warning("🟡 Modo offline temporário")
+            st.info("🟡 Salvo no JSON local")
 
         if st.button("🔄 Atualizar Agora", use_container_width=True):
             st.rerun()
@@ -205,12 +209,14 @@ def app_principal():
             else data_min_mes
         )
 
-        # Seletor do dia gerenciado (permite alterar para dias anteriores)
+        if st.session_state.get("_ultimo_hoje_gerenciado") != hoje_date:
+            st.session_state["_ultimo_hoje_gerenciado"] = hoje_date
+            st.session_state["dia_gerenciado_input"] = data_default_cal
+
         st.divider()
         st.markdown("### 📆 Dia em Gerenciamento")
         dia_gerenciado = st.date_input(
             "Dia em gerenciamento",
-            value=data_default_cal,
             min_value=date(2026, 1, 1),
             max_value=hoje_date,
             key="dia_gerenciado_input",
@@ -220,7 +226,6 @@ def app_principal():
         dia_ger_br = dia_gerenciado.strftime("%d/%m/%Y")
         nome_dia_ger = dias_semana_pt[dia_gerenciado.weekday()]
 
-        # Calendário no canto esquerdo para configurar dias sem expediente
         st.divider()
         st.markdown("### 📅 Dias Sem Expediente")
         st.caption(f"Escolha a data em **{mes_selecionado}**:")
@@ -243,14 +248,12 @@ def app_principal():
                 if dia_escolhido_str not in folgas_atuais_mes:
                     novas_folgas = sorted(folgas_atuais_mes + [dia_escolhido_str])
                     if salvar_folgas_firebase(mes_selecionado, novas_folgas):
-                        st.toast(f"Dia {dia_escolhido.strftime('%d/%m')} bloqueado.")
                         st.rerun()
         with col_rem_f:
             if st.button("✖️ Liberar", use_container_width=True, key="btn_rem_folga"):
                 if dia_escolhido_str in folgas_atuais_mes:
                     novas_folgas = [d for d in folgas_atuais_mes if d != dia_escolhido_str]
                     if salvar_folgas_firebase(mes_selecionado, novas_folgas):
-                        st.toast(f"Dia {dia_escolhido.strftime('%d/%m')} liberado.")
                         st.rerun()
 
         if folgas_atuais_mes:
@@ -289,7 +292,7 @@ def app_principal():
             if CAMINHO_LOGO:
                 st.image(CAMINHO_LOGO, use_container_width=True)
         with c_txt:
-            status_badge = "🟢 AO VIVO • FIREBASE" if conectado_firebase else "🟡 OFFLINE"
+            status_badge = "🟢 JSON + AUTO-SYNC GITHUB" if sync_ativo else "🟡 JSON LOCAL"
             st.markdown(
                 f"""
                 <div class="top-banner" style="margin-bottom:0;">
@@ -330,10 +333,9 @@ def app_principal():
             if enviado:
                 if valor_rapido and valor_rapido > 0:
                     if registrar_venda_rapida(login, float(valor_rapido), data_ref=dia_ger_str):
-                        st.toast(f"✅ Venda de {formatar_brl(float(valor_rapido))} em {dia_ger_br} registrada!", icon="🚀")
                         st.rerun()
                     else:
-                        st.error("Erro ao salvar no Firebase.")
+                        st.error("Erro ao salvar no arquivo JSON.")
                 else:
                     st.warning("Digite o valor da venda.")
         st.markdown("</div>", unsafe_allow_html=True)
@@ -504,7 +506,6 @@ def app_principal():
                         if excluir_venda_firebase(reg_id):
                             if st.session_state.get("editando_venda_id") == reg_id:
                                 st.session_state["editando_venda_id"] = None
-                            st.toast("Lançamento removido.")
                             st.rerun()
 
                 if st.session_state.get("editando_venda_id") == reg_id:
@@ -524,7 +525,6 @@ def app_principal():
                         if salvar_ed:
                             if editar_venda_firebase(reg_id, float(novo_val)):
                                 st.session_state["editando_venda_id"] = None
-                                st.toast("Valor atualizado!", icon="✅")
                                 st.rerun()
                             else:
                                 st.error("Erro ao atualizar valor.")
@@ -806,6 +806,26 @@ def app_principal():
             mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             use_container_width=True,
         )
+
+        c_dl_json, c_sync_gh = st.columns(2)
+        with c_dl_json:
+            if os.path.exists(CAMINHO_JSON):
+                with open(CAMINHO_JSON, "r", encoding="utf-8") as f_json:
+                    conteudo_json = f_json.read()
+                st.download_button(
+                    label="💾 Baixar JSON",
+                    data=conteudo_json,
+                    file_name=CAMINHO_JSON,
+                    mime="application/json",
+                    use_container_width=True,
+                )
+        with c_sync_gh:
+            if st.button("☁️ Enviar ao GitHub", use_container_width=True):
+                ok_s, msg_s = enviar_json_github("Sincronização manual de vendas")
+                if ok_s:
+                    st.success(msg_s)
+                else:
+                    st.warning(msg_s)
 
     with col_gestao:
         st.markdown('<div class="section-header">🧮 Simulador & Configurações</div>', unsafe_allow_html=True)
