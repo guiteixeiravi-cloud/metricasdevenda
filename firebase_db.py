@@ -1,8 +1,10 @@
 from datetime import datetime, timedelta, timezone
+import base64
 import json
 import os
 import uuid
 import pandas as pd
+import requests
 import streamlit as st
 
 FUSO_BR = timezone(timedelta(hours=-3))
@@ -92,11 +94,78 @@ def _ler_json() -> dict:
     }
 
 
-def _salvar_json(dados: dict) -> bool:
+def _salvar_json_local(dados: dict) -> bool:
     try:
         with open(CAMINHO_JSON, "w", encoding="utf-8") as f:
             json.dump(dados, f, ensure_ascii=False, indent=2)
         return True
+    except Exception:
+        return False
+
+
+def enviar_json_github(mensagem: str = "Atualiza dados de vendas") -> tuple[bool, str]:
+    """
+    Envia o arquivo local CAMINHO_JSON diretamente para o repositório do GitHub
+    usando GITHUB_TOKEN e GITHUB_REPO configurados em st.secrets.
+    """
+    try:
+        token = st.secrets.get("GITHUB_TOKEN")
+        repo = st.secrets.get("GITHUB_REPO")
+        branch = st.secrets.get("GITHUB_BRANCH", "main")
+        path = st.secrets.get("GITHUB_JSON_PATH", CAMINHO_JSON)
+    except Exception:
+        token = None
+        repo = None
+        branch = "main"
+        path = CAMINHO_JSON
+
+    if not os.path.exists(CAMINHO_JSON):
+        return False, f"Arquivo {CAMINHO_JSON} não encontrado."
+
+    if not token or not repo:
+        return False, "Salvo no app. Configure GITHUB_TOKEN e GITHUB_REPO nos Secrets para envio automático ao GitHub."
+
+    url = f"https://api.github.com/repos/{repo}/contents/{path}"
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+    }
+
+    try:
+        with open(CAMINHO_JSON, "r", encoding="utf-8") as f:
+            conteudo_str = f.read()
+
+        sha = None
+        resp_get = requests.get(url, headers=headers, params={"ref": branch}, timeout=10)
+        if resp_get.status_code == 200:
+            sha = resp_get.json().get("sha")
+
+        payload = {
+            "message": mensagem,
+            "content": base64.b64encode(conteudo_str.encode("utf-8")).decode("utf-8"),
+            "branch": branch,
+        }
+        if sha:
+            payload["sha"] = sha
+
+        resp_put = requests.put(url, headers=headers, json=payload, timeout=15)
+        if resp_put.status_code in (200, 201):
+            return True, "Salvo no app e enviado automaticamente para o GitHub!"
+        return False, f"Salvo no app (GitHub {resp_put.status_code}: {resp_put.text[:100]})"
+    except Exception as e:
+        return False, f"Salvo no app (erro ao enviar ao GitHub: {e})"
+
+
+def _persistir_dados(dados: dict, mensagem_commit: str) -> bool:
+    ok_local = _salvar_json_local(dados)
+    _, msg_sync = enviar_json_github(mensagem_commit)
+    st.toast(msg_sync, icon="💾")
+    return ok_local
+
+
+def status_sync_github_configurado() -> bool:
+    try:
+        return bool(st.secrets.get("GITHUB_TOKEN")) and bool(st.secrets.get("GITHUB_REPO"))
     except Exception:
         return False
 
@@ -157,7 +226,7 @@ def salvar_folgas_firebase(ano_mes: str, datas_str: list[str]) -> bool:
     folgas = base.get("folgas") if isinstance(base.get("folgas"), dict) else {}
     folgas[ano_mes] = sorted(list({str(d) for d in datas_str}))
     base["folgas"] = folgas
-    return _salvar_json(base)
+    return _persistir_dados(base, f"Atualiza folgas {ano_mes}")
 
 
 def registrar_venda_rapida(usuario: str, valor: float, data_ref: str | None = None) -> bool:
@@ -179,7 +248,7 @@ def registrar_venda_rapida(usuario: str, valor: float, data_ref: str | None = No
         "observacao": obs_texto,
     }
     base["vendas"] = vendas
-    return _salvar_json(base)
+    return _persistir_dados(base, f"Registra venda em {data_lancamento}")
 
 
 def editar_venda_firebase(reg_id: str, novo_valor: float) -> bool:
@@ -190,7 +259,7 @@ def editar_venda_firebase(reg_id: str, novo_valor: float) -> bool:
         vendas[reg_id]["valor"] = float(novo_valor)
         vendas[reg_id]["observacao"] = f"Editado às {agora.strftime('%H:%M')}"
         base["vendas"] = vendas
-        return _salvar_json(base)
+        return _persistir_dados(base, f"Edita venda {reg_id}")
     return False
 
 
@@ -200,7 +269,7 @@ def excluir_venda_firebase(reg_id: str) -> bool:
     if reg_id in vendas:
         del vendas[reg_id]
         base["vendas"] = vendas
-        return _salvar_json(base)
+        return _persistir_dados(base, f"Remove venda {reg_id}")
     return False
 
 
@@ -214,4 +283,4 @@ def salvar_meta_firebase(ano_mes: str, usuario: str, meta: float) -> bool:
         "meta": float(meta),
     }
     base["metas"] = metas
-    return _salvar_json(base)
+    return _persistir_dados(base, f"Salva meta {chave}")
