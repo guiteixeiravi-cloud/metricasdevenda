@@ -2837,6 +2837,13 @@
       "usuario": "guiadm",
       "valor": 24.9,
       "observacao": "Lançamento (14:42)"
+    },
+    "venda_20261207_144215_d2160c": {
+      "data": "2026-12-07",
+      "hora": "14:42",
+      "usuario": "guiadm",
+      "valor": 81.7,
+      "observacao": "Lançamento (14:42)"
     }
   }
 }
