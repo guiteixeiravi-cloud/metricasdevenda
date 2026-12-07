@@ -2905,8 +2905,8 @@
       "data": "2026-12-07",
       "hora": "14:43",
       "usuario": "guiadm",
-      "valor": 389.7,
-      "observacao": "Lançamento (14:43)"
+      "valor": 378.7,
+      "observacao": "Editado às 16:08"
     },
     "venda_20261207_144334_3e31cb": {
       "data": "2026-12-07",
@@ -2949,6 +2949,13 @@
       "usuario": "guiadm",
       "valor": 238.5,
       "observacao": "Lançamento (16:02)"
+    },
+    "venda_20261207_165746_2a6f28": {
+      "data": "2026-12-07",
+      "hora": "16:57",
+      "usuario": "guiadm",
+      "valor": 889.87,
+      "observacao": "Lançamento (16:57)"
     }
   }
 }
