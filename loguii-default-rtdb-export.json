@@ -55,8 +55,8 @@
     },
     "2026-09_guiadm": {
       "ano_mes": "2026-09",
-      "meta": 150000,
-      "usuario": "guiadm"
+      "usuario": "guiadm",
+      "meta": 150000.0
     },
     "2026-10_guiadm": {
       "ano_mes": "2026-10",
