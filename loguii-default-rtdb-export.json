@@ -3047,6 +3047,13 @@
       "usuario": "guiadm",
       "valor": 544.96,
       "observacao": "Lançamento (12:03)"
+    },
+    "venda_20261209_124015_3dac80": {
+      "data": "2026-12-09",
+      "hora": "12:40",
+      "usuario": "guiadm",
+      "valor": 152.4,
+      "observacao": "Lançamento (12:40)"
     }
   }
 }
