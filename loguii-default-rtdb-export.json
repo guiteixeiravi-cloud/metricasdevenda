@@ -3005,6 +3005,13 @@
       "usuario": "guiadm",
       "valor": 558.0,
       "observacao": "Lançamento (10:34)"
+    },
+    "venda_20261209_105532_e52827": {
+      "data": "2026-12-09",
+      "hora": "10:55",
+      "usuario": "guiadm",
+      "valor": 135.0,
+      "observacao": "Lançamento (10:55)"
     }
   }
 }
