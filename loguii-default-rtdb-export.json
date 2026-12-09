@@ -3110,6 +3110,13 @@
       "usuario": "guiadm",
       "valor": 522.3,
       "observacao": "Lançamento (17:52)"
+    },
+    "venda_20261209_175700_a49b53": {
+      "data": "2026-12-09",
+      "hora": "17:57",
+      "usuario": "guiadm",
+      "valor": 203.4,
+      "observacao": "Lançamento (17:57)"
     }
   }
 }
