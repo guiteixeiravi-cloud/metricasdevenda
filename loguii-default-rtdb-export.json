@@ -3187,6 +3187,13 @@
       "usuario": "guiadm",
       "valor": 437.2,
       "observacao": "Lançamento (12:22)"
+    },
+    "venda_20261210_123430_405cfa": {
+      "data": "2026-12-10",
+      "hora": "12:34",
+      "usuario": "guiadm",
+      "valor": 147.8,
+      "observacao": "Lançamento (12:34)"
     }
   }
 }
