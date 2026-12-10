@@ -3243,6 +3243,13 @@
       "usuario": "guiadm",
       "valor": 6.5,
       "observacao": "Lançamento (16:48)"
+    },
+    "venda_20261210_164846_47384a": {
+      "data": "2026-12-10",
+      "hora": "16:48",
+      "usuario": "guiadm",
+      "valor": 50.0,
+      "observacao": "Lançamento (16:48)"
     }
   }
 }
