@@ -3166,6 +3166,13 @@
       "usuario": "guiadm",
       "valor": 779.0,
       "observacao": "Lançamento (11:14)"
+    },
+    "venda_20261210_115125_cb0525": {
+      "data": "2026-12-10",
+      "hora": "11:51",
+      "usuario": "guiadm",
+      "valor": 232.44,
+      "observacao": "Lançamento (11:51)"
     }
   }
 }
