@@ -3236,6 +3236,13 @@
       "usuario": "guiadm",
       "valor": 24.9,
       "observacao": "Lançamento (16:48)"
+    },
+    "venda_20261210_164841_28ccca": {
+      "data": "2026-12-10",
+      "hora": "16:48",
+      "usuario": "guiadm",
+      "valor": 6.5,
+      "observacao": "Lançamento (16:48)"
     }
   }
 }
