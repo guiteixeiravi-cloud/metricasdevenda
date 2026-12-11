@@ -3404,6 +3404,13 @@
       "usuario": "guiadm",
       "valor": 40.0,
       "observacao": "Lançamento (16:38)"
+    },
+    "venda_20261211_164628_d30fa4": {
+      "data": "2026-12-11",
+      "hora": "16:46",
+      "usuario": "guiadm",
+      "valor": 622.5,
+      "observacao": "Lançamento (16:46)"
     }
   }
 }
