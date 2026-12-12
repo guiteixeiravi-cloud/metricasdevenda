@@ -3444,6 +3444,13 @@
       "usuario": "guiadm",
       "valor": 67.6,
       "observacao": "Lançamento (10:46)"
+    },
+    "venda_20261212_104627_cf712c": {
+      "data": "2026-12-12",
+      "hora": "10:46",
+      "usuario": "guiadm",
+      "valor": 640.0,
+      "observacao": "Lançamento (10:46)"
     }
   }
 }
