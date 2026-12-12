@@ -3451,6 +3451,13 @@
       "usuario": "guiadm",
       "valor": 640.0,
       "observacao": "Lançamento (10:46)"
+    },
+    "venda_20261212_104631_ac25a4": {
+      "data": "2026-12-12",
+      "hora": "10:46",
+      "usuario": "guiadm",
+      "valor": 27.0,
+      "observacao": "Lançamento (10:46)"
     }
   }
 }
