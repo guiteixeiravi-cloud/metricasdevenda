@@ -77,6 +77,11 @@
       "ano_mes": "2026-12",
       "usuario": "guiadm",
       "meta": 125000.0
+    },
+    "2027-01_guiadm": {
+      "ano_mes": "2027-01",
+      "usuario": "guiadm",
+      "meta": 0.0
     }
   },
   "vendas": {
