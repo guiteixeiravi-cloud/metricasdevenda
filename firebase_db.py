@@ -17,12 +17,6 @@ USUARIOS = {
         "label": "Guilherme (guiadm)",
         "perfil": "admin",
     },
-    "samarete": {
-        "senha": "samaretevidalouca",
-        "nome": "Samara",
-        "label": "Samara (samarete)",
-        "perfil": "user",
-    },
 }
 
 HISTORICO_2026_USUARIO_1 = {
@@ -104,10 +98,6 @@ def _salvar_json_local(dados: dict) -> bool:
 
 
 def enviar_json_github(mensagem: str = "Atualiza dados de vendas") -> tuple[bool, str]:
-    """
-    Envia o arquivo local CAMINHO_JSON diretamente para o repositório do GitHub
-    usando GITHUB_TOKEN e GITHUB_REPO configurados em st.secrets.
-    """
     try:
         token = st.secrets.get("GITHUB_TOKEN")
         repo = st.secrets.get("GITHUB_REPO")
