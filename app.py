@@ -287,6 +287,7 @@ def app_principal():
         st.markdown("### 📅 Dias Sem Expediente")
         st.caption(f"Escolha a data em **{mes_selecionado}**:")
 
+        folgas_atuais_mes = folgas_por_mes.get(mes_selecionado, [])
         dia_escolhido = st.date_input(
             "Calendário sem expediente",
             value=data_default_cal,
@@ -296,7 +297,6 @@ def app_principal():
             label_visibility="collapsed",
         )
 
-        folgas_atuais_mes = folgas_por_mes.get(mes_selecionado, [])
         dia_escolhido_str = dia_escolhido.strftime("%Y-%m-%d")
 
         col_add_f, col_rem_f = st.columns(2)
@@ -421,10 +421,12 @@ def app_principal():
     excedente_meta = max(0.0, vendido_mes - meta_mes)
     pct_meta = (vendido_mes / meta_mes * 100) if meta_mes > 0 else 0.0
 
+    # Meta diária dinâmica ponderada pelo peso do dia (ex: sábado = 0.5x)
     valor_por_peso_restante = (falta_meta / peso_restante) if (falta_meta > 0 and peso_restante > 0) else 0.0
     ritmo_necessario = valor_por_peso_restante * peso_hoje
     ritmo_dia_cheio = valor_por_peso_restante
 
+    # Indicador "Sobrou / Faltou no Dia" e impacto nos próximos dias
     saldo_dia_vs_meta = total_dia_ger - ritmo_necessario
     peso_apos_hoje = max(0.0, peso_restante - peso_hoje)
     nova_media_apos_hoje = (
@@ -434,6 +436,7 @@ def app_principal():
     )
     delta_proximo_dia = nova_media_apos_hoje - ritmo_dia_cheio
 
+    # Meta semanal dinâmica: redistribui faltas e desconta excedentes nas demais semanas
     semana_ref_num = (
         numero_semana_apos_domingo(dia_gerenciado)
         if (dia_gerenciado.year == ano_sel and dia_gerenciado.month == mes_sel_num)
@@ -443,20 +446,72 @@ def app_principal():
             else 1
         )
     )
-    peso_semana_mes = sum(
-        peso_dia_expediente(d, bloqueadas_set, peso_sabado)
-        for d in todas_datas_mes
-        if numero_semana_apos_domingo(d) == semana_ref_num
-    )
     valor_ponto_mensal = (meta_mes / peso_total_mes) if peso_total_mes > 0 else 0.0
-    meta_semana_base = valor_ponto_mensal * peso_semana_mes
-    vendido_semana_ref = (
-        df_mes_atual[df_mes_atual["NumSemana"] == semana_ref_num]["valor"].sum()
-        if not df_mes_atual.empty
-        else 0.0
+
+    semanas_do_mes = sorted(
+        list({numero_semana_apos_domingo(d) for d in todas_datas_mes})
     )
-    falta_semana_ref = max(0.0, meta_semana_base - vendido_semana_ref)
-    pct_semana_ref = (vendido_semana_ref / meta_semana_base * 100) if meta_semana_base > 0 else 0.0
+    pesos_por_semana = {
+        s_num: sum(
+            peso_dia_expediente(d, bloqueadas_set, peso_sabado)
+            for d in todas_datas_mes
+            if numero_semana_apos_domingo(d) == s_num
+        )
+        for s_num in semanas_do_mes
+    }
+    vendas_por_semana = {
+        s_num: (
+            float(df_mes_atual[df_mes_atual["NumSemana"] == s_num]["valor"].sum())
+            if not df_mes_atual.empty
+            else 0.0
+        )
+        for s_num in semanas_do_mes
+    }
+
+    metas_dinamicas_semana = {}
+    saldo_acumulado_redistribuir = 0.0
+    ym_sel = f"{ano_sel:04d}-{mes_sel_num:02d}"
+    ym_hoje = hoje_date.strftime("%Y-%m")
+
+    for idx_s, s_num in enumerate(semanas_do_mes):
+        peso_s = pesos_por_semana[s_num]
+        meta_base_s = valor_ponto_mensal * peso_s
+        vendido_s = vendas_por_semana[s_num]
+
+        dias_s = [d for d in todas_datas_mes if numero_semana_apos_domingo(d) == s_num]
+        semana_ja_fechada = (
+            all(d < hoje_date for d in dias_s)
+            if ym_sel == ym_hoje
+            else (ym_sel < ym_hoje)
+        )
+
+        if idx_s == 0:
+            meta_s = meta_base_s
+        else:
+            peso_restante_semanas = sum(pesos_por_semana[k] for k in semanas_do_mes[idx_s:])
+            ajuste_s = (
+                (saldo_acumulado_redistribuir * (peso_s / peso_restante_semanas))
+                if peso_restante_semanas > 0
+                else 0.0
+            )
+            meta_s = max(0.0, meta_base_s + ajuste_s)
+
+        metas_dinamicas_semana[s_num] = meta_s
+
+        if semana_ja_fechada:
+            saldo_acumulado_redistribuir += (meta_s - vendido_s)
+
+    peso_semana_mes = pesos_por_semana.get(semana_ref_num, 0.0)
+    meta_semana_dinamica = metas_dinamicas_semana.get(
+        semana_ref_num, valor_ponto_mensal * peso_semana_mes
+    )
+    vendido_semana_ref = vendas_por_semana.get(semana_ref_num, 0.0)
+    falta_semana_ref = max(0.0, meta_semana_dinamica - vendido_semana_ref)
+    pct_semana_ref = (
+        (vendido_semana_ref / meta_semana_dinamica * 100)
+        if meta_semana_dinamica > 0
+        else (100.0 if vendido_semana_ref > 0 else 0.0)
+    )
 
     media_util_atual = (vendido_mes / peso_passado) if peso_passado > 0 else 0.0
     projecao_mes = (
@@ -478,19 +533,6 @@ def app_principal():
         m_item = df_m_filtrado[df_m_filtrado["ano_mes"] == ym_item]["meta"].sum()
         _, _, c_item = calcular_comissao(v_item, m_item)
         comissao_ano_2026 += c_item
-
-    if meta_mes > 0:
-        if vendido_mes >= meta_mes:
-            st.success(
-                f"🚀 **Bônus de 0,5% ATIVO em {mes_selecionado}!** Você superou a meta em **{formatar_brl(excedente_meta)}** "
-                f"— bônus acumulado até agora: **{formatar_brl(com_bonus)}** (comissão total: **{formatar_brl(com_total)}**)."
-            )
-        else:
-            bonus_simulado_10k = 10000.0 * 0.005
-            st.info(
-                f"🎯 **Alerta de Virada de Bônus (0,5%):** faltam **{formatar_brl(falta_meta)}** para bater a meta de **{formatar_brl(meta_mes)}** "
-                f"e destravar o bônus extra de **0,5%** sobre tudo que passar dela (ex.: a cada R$ 10.000,00 extras = **+{formatar_brl(bonus_simulado_10k)}** de bônus)."
-            )
 
     st.markdown(f'<div class="section-header">🔥 Operação do Dia — {nome_dia_ger}, {dia_ger_br}</div>', unsafe_allow_html=True)
 
@@ -609,11 +651,11 @@ def app_principal():
             f"""
             <div class="kpi-card kpi-accent-amber" style="padding: 12px 16px;">
                 <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap;">
-                    <span class="kpi-label">📅 Meta Semana {semana_ref_num} (Fecha no Dom)</span>
-                    <span style="font-size:0.8rem; color:#cbd5e1;"><b>{pct_semana_ref:.1f}%</b> ({peso_semana_mes:g} pts)</span>
+                    <span class="kpi-label">📅 Meta Semana {semana_ref_num} (Dinâmica • Fecha no Dom)</span>
+                    <span style="font-size:0.8rem; color:#cbd5e1;"><b>{pct_semana_ref:.1f}%</b> ({peso_semana_mes:g} pts úteis)</span>
                 </div>
                 <div style="font-size:1.05rem; font-weight:800; color:#f8fafc; margin-top:2px;">
-                    {formatar_brl(vendido_semana_ref)} <span style="font-size:0.82rem; font-weight:500; color:#94a3b8;">/ meta {formatar_brl(meta_semana_base)}</span>
+                    {formatar_brl(vendido_semana_ref)} <span style="font-size:0.82rem; font-weight:500; color:#94a3b8;">/ meta {formatar_brl(meta_semana_dinamica)}</span>
                 </div>
                 <div class="kpi-delta" style="margin-top:4px;">{semana_sub}</div>
             </div>
