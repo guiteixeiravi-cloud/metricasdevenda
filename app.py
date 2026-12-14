@@ -43,8 +43,6 @@ def numero_semana_apos_domingo(d: date) -> int:
     """
     Conta semanas dentro do mês fechando todo domingo (weekday == 6) e iniciando
     uma nova semana sempre na segunda-feira seguinte (após o domingo).
-    Ex. em Dez/2026: 01–06 (dom) -> Semana 1; 07 (seg)–13 (dom) -> Semana 2;
-    14 (seg)–20 (dom) -> Semana 3.
     """
     domingos_anteriores = sum(
         1
@@ -127,6 +125,9 @@ def calcular_calendario_comercial(
     nota_regra = f"Seg–Sáb ({label_sab}, {qtd_sabados} sáb, {qtd_bloqueadas} folga(s))"
 
     return {
+        "todas_datas": todas_datas,
+        "dias_uteis": dias_uteis,
+        "bloqueadas": bloqueadas,
         "total_uteis": total_uteis,
         "passados": passados,
         "restantes": restantes,
@@ -334,6 +335,8 @@ def app_principal():
     cal_info = calcular_calendario_comercial(
         ano_sel, mes_sel_num, hoje_date, folgas_atuais_mes, peso_sabado=peso_sabado
     )
+    todas_datas_mes = cal_info["todas_datas"]
+    bloqueadas_set = cal_info["bloqueadas"]
     dias_uteis_mes = cal_info["total_uteis"]
     dias_uteis_passados = cal_info["passados"]
     dias_uteis_restantes = cal_info["restantes"]
@@ -401,12 +404,17 @@ def app_principal():
 
     st.markdown("<br>", unsafe_allow_html=True)
 
+    df_mes_atual = df_v_filtrado[df_v_filtrado["ano_mes"] == mes_selecionado].copy()
+    if not df_mes_atual.empty:
+        df_mes_atual["NumSemana"] = df_mes_atual["data"].dt.date.map(numero_semana_apos_domingo)
+        df_mes_atual["Semana"] = df_mes_atual["NumSemana"].map(lambda s: f"Semana {s}")
+
     df_dia_ger = df_v_filtrado[df_v_filtrado["data_str"] == dia_ger_str].copy()
     total_dia_ger = df_dia_ger["valor"].sum() if not df_dia_ger.empty else 0.0
     qtd_dia_ger = len(df_dia_ger)
     ticket_dia_ger = (total_dia_ger / qtd_dia_ger) if qtd_dia_ger > 0 else 0.0
 
-    vendido_mes = df_v_filtrado[df_v_filtrado["ano_mes"] == mes_selecionado]["valor"].sum()
+    vendido_mes = df_mes_atual["valor"].sum() if not df_mes_atual.empty else 0.0
     meta_mes = df_m_filtrado[df_m_filtrado["ano_mes"] == mes_selecionado]["meta"].sum()
     com_base, com_bonus, com_total = calcular_comissao(vendido_mes, meta_mes)
     falta_meta = max(0.0, meta_mes - vendido_mes)
@@ -416,6 +424,39 @@ def app_principal():
     valor_por_peso_restante = (falta_meta / peso_restante) if (falta_meta > 0 and peso_restante > 0) else 0.0
     ritmo_necessario = valor_por_peso_restante * peso_hoje
     ritmo_dia_cheio = valor_por_peso_restante
+
+    saldo_dia_vs_meta = total_dia_ger - ritmo_necessario
+    peso_apos_hoje = max(0.0, peso_restante - peso_hoje)
+    nova_media_apos_hoje = (
+        max(0.0, falta_meta - total_dia_ger) / peso_apos_hoje
+        if peso_apos_hoje > 0
+        else 0.0
+    )
+    delta_proximo_dia = nova_media_apos_hoje - ritmo_dia_cheio
+
+    semana_ref_num = (
+        numero_semana_apos_domingo(dia_gerenciado)
+        if (dia_gerenciado.year == ano_sel and dia_gerenciado.month == mes_sel_num)
+        else (
+            numero_semana_apos_domingo(hoje_date)
+            if (hoje_date.year == ano_sel and hoje_date.month == mes_sel_num)
+            else 1
+        )
+    )
+    peso_semana_mes = sum(
+        peso_dia_expediente(d, bloqueadas_set, peso_sabado)
+        for d in todas_datas_mes
+        if numero_semana_apos_domingo(d) == semana_ref_num
+    )
+    valor_ponto_mensal = (meta_mes / peso_total_mes) if peso_total_mes > 0 else 0.0
+    meta_semana_base = valor_ponto_mensal * peso_semana_mes
+    vendido_semana_ref = (
+        df_mes_atual[df_mes_atual["NumSemana"] == semana_ref_num]["valor"].sum()
+        if not df_mes_atual.empty
+        else 0.0
+    )
+    falta_semana_ref = max(0.0, meta_semana_base - vendido_semana_ref)
+    pct_semana_ref = (vendido_semana_ref / meta_semana_base * 100) if meta_semana_base > 0 else 0.0
 
     media_util_atual = (vendido_mes / peso_passado) if peso_passado > 0 else 0.0
     projecao_mes = (
@@ -437,6 +478,19 @@ def app_principal():
         m_item = df_m_filtrado[df_m_filtrado["ano_mes"] == ym_item]["meta"].sum()
         _, _, c_item = calcular_comissao(v_item, m_item)
         comissao_ano_2026 += c_item
+
+    if meta_mes > 0:
+        if vendido_mes >= meta_mes:
+            st.success(
+                f"🚀 **Bônus de 0,5% ATIVO em {mes_selecionado}!** Você superou a meta em **{formatar_brl(excedente_meta)}** "
+                f"— bônus acumulado até agora: **{formatar_brl(com_bonus)}** (comissão total: **{formatar_brl(com_total)}**)."
+            )
+        else:
+            bonus_simulado_10k = 10000.0 * 0.005
+            st.info(
+                f"🎯 **Alerta de Virada de Bônus (0,5%):** faltam **{formatar_brl(falta_meta)}** para bater a meta de **{formatar_brl(meta_mes)}** "
+                f"e destravar o bônus extra de **0,5%** sobre tudo que passar dela (ex.: a cada R$ 10.000,00 extras = **+{formatar_brl(bonus_simulado_10k)}** de bônus)."
+            )
 
     st.markdown(f'<div class="section-header">🔥 Operação do Dia — {nome_dia_ger}, {dia_ger_br}</div>', unsafe_allow_html=True)
 
@@ -510,17 +564,58 @@ def app_principal():
                 unsafe_allow_html=True,
             )
 
+        if ritmo_necessario > 0:
+            if saldo_dia_vs_meta >= 0:
+                status_dia_txt = f"🟢 Sobrou no Dia: <b>+{formatar_brl(saldo_dia_vs_meta)}</b>"
+                impacto_txt = (
+                    f"Alivia próx. dias em <b>-{formatar_brl(abs(delta_proximo_dia))}/dia cheio</b>"
+                    if peso_apos_hoje > 0
+                    else "Último dia ponderado do mês"
+                )
+            else:
+                status_dia_txt = f"🔴 Faltou no Dia: <b>-{formatar_brl(abs(saldo_dia_vs_meta))}</b>"
+                impacto_txt = (
+                    f"Puxa próx. dias em <b>+{formatar_brl(abs(delta_proximo_dia))}/dia cheio</b>"
+                    if peso_apos_hoje > 0
+                    else "Sem dias restantes no mês"
+                )
+        else:
+            status_dia_txt = f"🟢 Dia com Meta Concluída: <b>{formatar_brl(total_dia_ger)}</b>"
+            impacto_txt = "Meta mensal já batida"
+
         larg_dia = min(pct_dia_vs_meta_dia, 100.0)
         st.markdown(
             f"""
             <div class="prog-container">
-                <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:#cbd5e1;">
-                    <span>🎯 <b>Termômetro do Dia ({dia_ger_br})</b> vs. Meta Ajustada do Dia</span>
-                    <span class="delta-pos">{pct_dia_vs_meta_dia:.1f}%</span>
+                <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:#cbd5e1; gap:8px; flex-wrap:wrap;">
+                    <span>{status_dia_txt} ({pct_dia_vs_meta_dia:.1f}%)</span>
+                    <span style="color:#94a3b8;">{impacto_txt}</span>
                 </div>
                 <div class="prog-wrap">
                     <div class="prog-fill-day" style="width: {larg_dia:.1f}%;"></div>
                 </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
+        semana_sub = (
+            f"Faltam <span class='delta-warn'>{formatar_brl(falta_semana_ref)}</span>"
+            if falta_semana_ref > 0
+            else "<span class='delta-pos'>Meta da semana batida! ✅</span>"
+        )
+        st.markdown(
+            f"""
+            <div class="kpi-card kpi-accent-amber" style="padding: 12px 16px;">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap;">
+                    <span class="kpi-label">📅 Meta Semana {semana_ref_num} (Fecha no Dom)</span>
+                    <span style="font-size:0.8rem; color:#cbd5e1;"><b>{pct_semana_ref:.1f}%</b> ({peso_semana_mes:g} pts)</span>
+                </div>
+                <div style="font-size:1.05rem; font-weight:800; color:#f8fafc; margin-top:2px;">
+                    {formatar_brl(vendido_semana_ref)} <span style="font-size:0.82rem; font-weight:500; color:#94a3b8;">/ meta {formatar_brl(meta_semana_base)}</span>
+                </div>
+                <div class="kpi-delta" style="margin-top:4px;">{semana_sub}</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -739,7 +834,60 @@ def app_principal():
             )
             st.plotly_chart(fig_mensal, use_container_width=True)
 
-    df_mes_atual = df_v_filtrado[df_v_filtrado["ano_mes"] == mes_selecionado].copy()
+    st.markdown(f'<div class="section-header">📉 Linha Acumulada vs. Ritmo Esperado — {mes_selecionado}</div>', unsafe_allow_html=True)
+    vendas_por_dia_map = (
+        df_mes_atual.groupby("data_str")["valor"].sum().to_dict()
+        if not df_mes_atual.empty
+        else {}
+    )
+    acum_real = 0.0
+    acum_ideal = 0.0
+    linhas_curva = []
+    for d_item in todas_datas_mes:
+        d_str = d_item.strftime("%Y-%m-%d")
+        v_dia = float(vendas_por_dia_map.get(d_str, 0.0))
+        peso_d = peso_dia_expediente(d_item, bloqueadas_set, peso_sabado)
+        acum_real += v_dia
+        acum_ideal += valor_ponto_mensal * peso_d
+        linhas_curva.append(
+            {
+                "Dia": d_item.strftime("%d/%m"),
+                "Acumulado Real (R$)": acum_real if d_item <= hoje_date or mes_selecionado < mes_atual_str else None,
+                "Ritmo Ideal (R$)": acum_ideal,
+            }
+        )
+    df_curva = pd.DataFrame(linhas_curva)
+    fig_curva = go.Figure()
+    fig_curva.add_trace(
+        go.Scatter(
+            x=df_curva["Dia"],
+            y=df_curva["Acumulado Real (R$)"],
+            name="Acumulado Real (R$)",
+            mode="lines+markers",
+            line=dict(color="#10b981", width=3),
+            marker=dict(size=5),
+        )
+    )
+    fig_curva.add_trace(
+        go.Scatter(
+            x=df_curva["Dia"],
+            y=df_curva["Ritmo Ideal (R$)"],
+            name="Ritmo Ideal / Curva da Meta (R$)",
+            mode="lines",
+            line=dict(color="#f59e0b", width=2.5, dash="dash"),
+        )
+    )
+    fig_curva.update_layout(
+        height=280,
+        margin=dict(l=10, r=10, t=20, b=10),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(15,23,42,0.45)",
+        font=dict(color="#e2e8f0"),
+        hovermode="x unified",
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+    )
+    st.plotly_chart(fig_curva, use_container_width=True)
+
     col_g_dia, col_g_sem = st.columns([1.35, 1], gap="medium")
 
     with col_g_dia:
@@ -780,8 +928,6 @@ def app_principal():
     with col_g_sem:
         st.markdown(f'<div class="section-header">📊 Ritmo por Semana — {mes_selecionado}</div>', unsafe_allow_html=True)
         if not df_mes_atual.empty:
-            df_mes_atual["NumSemana"] = df_mes_atual["data"].dt.date.map(numero_semana_apos_domingo)
-            df_mes_atual["Semana"] = df_mes_atual["NumSemana"].map(lambda s: f"Semana {s}")
             df_semanal = (
                 df_mes_atual.groupby(["NumSemana", "Semana"], as_index=False)["valor"]
                 .sum()
@@ -805,6 +951,38 @@ def app_principal():
             st.plotly_chart(fig_sem, use_container_width=True)
         else:
             st.info("Sem dados semanais para este mês.")
+
+    st.markdown(f'<div class="section-header">🗓️ Desempenho por Dia da Semana (Seg a Sáb) — {mes_selecionado}</div>', unsafe_allow_html=True)
+    nomes_curtos_seg_sab = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"]
+    if not df_mes_atual.empty:
+        df_seg_sab = df_mes_atual[df_mes_atual["data"].dt.weekday < 6].copy()
+        df_seg_sab["wd"] = df_seg_sab["data"].dt.weekday
+        tot_por_wd = df_seg_sab.groupby("wd")["valor"].sum().to_dict()
+        linhas_wd = [
+            {
+                "Dia da Semana": nomes_curtos_seg_sab[idx],
+                "Total Vendido (R$)": float(tot_por_wd.get(idx, 0.0)),
+            }
+            for idx in range(6)
+        ]
+        df_wd_plot = pd.DataFrame(linhas_wd)
+        fig_wd = px.bar(
+            df_wd_plot,
+            x="Dia da Semana",
+            y="Total Vendido (R$)",
+            text_auto=".2s",
+            color_discrete_sequence=["#06b6d4"],
+        )
+        fig_wd.update_layout(
+            height=260,
+            margin=dict(l=10, r=10, t=20, b=10),
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(15,23,42,0.45)",
+            font=dict(color="#e2e8f0"),
+        )
+        st.plotly_chart(fig_wd, use_container_width=True)
+    else:
+        st.info("Sem dados por dia da semana para este mês.")
 
     st.divider()
     col_hist, col_gestao = st.columns([1.45, 1.05], gap="medium")
