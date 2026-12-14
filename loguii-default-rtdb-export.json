@@ -3576,6 +3576,13 @@
       "usuario": "guiadm",
       "valor": 68.8,
       "observacao": "Lançamento (11:47)"
+    },
+    "venda_20261214_120427_fcaa85": {
+      "data": "2026-12-14",
+      "hora": "12:04",
+      "usuario": "guiadm",
+      "valor": 679.5,
+      "observacao": "Lançamento (12:04)"
     }
   }
 }
