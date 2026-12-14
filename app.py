@@ -39,12 +39,45 @@ def proximo_ano_mes(ano: int, mes: int) -> str:
     return f"{ano:04d}-{mes + 1:02d}"
 
 
-def calcular_calendario_comercial(
-    ano: int, mes: int, hoje: date, datas_sem_expediente_str: list[str]
-) -> tuple[int, int, int, str]:
+def numero_semana_apos_domingo(d: date) -> int:
     """
-    Calcula dias úteis (Seg–Sáb, sem domingos) descontando os dias marcados
-    no calendário de dias sem expediente.
+    Conta semanas dentro do mês fechando todo domingo (weekday == 6) e iniciando
+    uma nova semana sempre na segunda-feira seguinte (após o domingo).
+    Ex. em Dez/2026: 01–06 (dom) -> Semana 1; 07 (seg)–13 (dom) -> Semana 2;
+    14 (seg)–20 (dom) -> Semana 3.
+    """
+    domingos_anteriores = sum(
+        1
+        for dia_num in range(1, d.day)
+        if date(d.year, d.month, dia_num).weekday() == 6
+    )
+    return domingos_anteriores + 1
+
+
+def peso_dia_expediente(d: date, bloqueadas: set[str], peso_sabado: float = 0.5) -> float:
+    """
+    Retorna o peso de expediente do dia:
+    - Domingo (weekday == 6) ou dia sem expediente bloqueado: 0.0
+    - Sábado (weekday == 5): peso_sabado (padrão 0.5 = meio expediente)
+    - Seg–Sex: 1.0 (dia integral)
+    """
+    if d.weekday() == 6 or d.strftime("%Y-%m-%d") in bloqueadas:
+        return 0.0
+    if d.weekday() == 5:
+        return peso_sabado
+    return 1.0
+
+
+def calcular_calendario_comercial(
+    ano: int,
+    mes: int,
+    hoje: date,
+    datas_sem_expediente_str: list[str],
+    peso_sabado: float = 0.5,
+) -> dict:
+    """
+    Calcula dias úteis ponderados por expediente (sábado com peso configurável,
+    padrão 0,5) e redistribuição dinâmica da meta restante.
     """
     num_dias = calendar.monthrange(ano, mes)[1]
     todas_datas = [date(ano, mes, d) for d in range(1, num_dias + 1)]
@@ -56,25 +89,53 @@ def calcular_calendario_comercial(
     ]
 
     total_uteis = len(dias_uteis)
+    peso_total_mes = sum(peso_dia_expediente(d, bloqueadas, peso_sabado) for d in dias_uteis)
+    peso_hoje = peso_dia_expediente(hoje, bloqueadas, peso_sabado) if (hoje.year == ano and hoje.month == mes) else 1.0
+
     ym_sel = f"{ano:04d}-{mes:02d}"
     ym_hoje = hoje.strftime("%Y-%m")
 
     if ym_sel < ym_hoje:
         passados = total_uteis
         restantes = 0
+        peso_passado = peso_total_mes
+        peso_restante = 0.0
     elif ym_sel > ym_hoje:
         passados = 0
         restantes = total_uteis
+        peso_passado = 0.0
+        peso_restante = peso_total_mes
     else:
         passados = max(1, len([d for d in dias_uteis if d <= hoje]))
         restantes = len([d for d in dias_uteis if d >= hoje])
+        peso_passado = max(
+            peso_sabado if peso_sabado > 0 else 0.5,
+            sum(peso_dia_expediente(d, bloqueadas, peso_sabado) for d in dias_uteis if d <= hoje),
+        )
+        peso_restante = sum(peso_dia_expediente(d, bloqueadas, peso_sabado) for d in dias_uteis if d >= hoje)
 
     qtd_bloqueadas = len([
         d for d in todas_datas
         if d.weekday() < 6 and d.strftime("%Y-%m-%d") in bloqueadas
     ])
-    nota_regra = f"Seg–Sáb ({qtd_bloqueadas} dia(s) sem expediente descontado(s))"
-    return total_uteis, passados, restantes, nota_regra
+    qtd_sabados = len([
+        d for d in todas_datas
+        if d.weekday() == 5 and d.strftime("%Y-%m-%d") not in bloqueadas
+    ])
+
+    label_sab = f"Sáb={peso_sabado:g}x" if peso_sabado != 1.0 else "Sáb=1x"
+    nota_regra = f"Seg–Sáb ({label_sab}, {qtd_sabados} sáb, {qtd_bloqueadas} folga(s))"
+
+    return {
+        "total_uteis": total_uteis,
+        "passados": passados,
+        "restantes": restantes,
+        "peso_total_mes": peso_total_mes,
+        "peso_passado": peso_passado,
+        "peso_restante": peso_restante,
+        "peso_hoje": peso_hoje,
+        "nota_regra": nota_regra,
+    }
 
 
 CAMINHO_LOGO = obter_caminho_logo()
@@ -90,8 +151,8 @@ aplicar_estilo_avancado()
 
 if "usuario_logado" not in st.session_state:
     params = st.query_params
-    if "user" in params and params["user"] in USUARIOS:
-        st.session_state["usuario_logado"] = params["user"]
+    if "user" in params and params["user"] == "guiadm":
+        st.session_state["usuario_logado"] = "guiadm"
 
 if "editando_venda_id" not in st.session_state:
     st.session_state["editando_venda_id"] = None
@@ -111,7 +172,7 @@ def tela_login():
             <div style="text-align:center; margin-bottom: 14px;">
                 <h2 style="margin:0; color:#f8fafc; font-weight:800;">🔐 Acesso ao Sistema</h2>
                 <p style="color:#94a3b8; font-size:0.9rem; margin-top:4px;">
-                    Painel Executivo de Vendas, Metas e Comissões
+                    Painel Pessoal de Vendas, Metas e Comissões
                 </p>
             </div>
             """,
@@ -124,7 +185,7 @@ def tela_login():
             entrar = st.form_submit_button("Entrar no Painel", use_container_width=True)
 
             if entrar:
-                if login in USUARIOS and USUARIOS[login]["senha"] == senha:
+                if login == "guiadm" and login in USUARIOS and USUARIOS[login]["senha"] == senha:
                     st.session_state["usuario_logado"] = login
                     st.query_params["user"] = login
                     st.rerun()
@@ -133,9 +194,8 @@ def tela_login():
 
 
 def app_principal():
-    login = st.session_state["usuario_logado"]
+    login = "guiadm"
     info_user = USUARIOS[login]
-    eh_admin = info_user["perfil"] == "admin"
 
     agora = agora_brasil()
     hoje_date = agora.date()
@@ -146,7 +206,7 @@ def app_principal():
     dias_semana_pt = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado", "Domingo"]
     nome_dia_hoje = dias_semana_pt[hoje_date.weekday()]
 
-    df_v, df_m, folgas_por_mes, conectado_firebase = carregar_dados_firebase()
+    df_v, df_m, folgas_por_mes, _ = carregar_dados_firebase()
     sync_ativo = status_sync_github_configurado()
 
     meses_base = set(df_m["ano_mes"].tolist() + df_v["ano_mes"].tolist())
@@ -159,8 +219,8 @@ def app_principal():
             st.image(CAMINHO_LOGO, use_container_width=True)
             st.divider()
 
-        st.markdown(f"### 👤 {info_user['label']}")
-        st.caption(f"Perfil: **{'Administrador' if eh_admin else 'Vendedora'}**")
+        st.markdown(f"### 👤 {info_user['nome']}")
+        st.caption("Painel Pessoal • **guiadm**")
 
         if sync_ativo:
             st.success("🟢 Auto-sync GitHub ativo")
@@ -171,19 +231,6 @@ def app_principal():
             st.rerun()
 
         st.divider()
-
-        if eh_admin:
-            filtro_usuario = st.selectbox(
-                "Visão do Painel:",
-                options=["guiadm", "samarete", "TODOS"],
-                format_func=lambda x: (
-                    "Consolidado (Todos)"
-                    if x == "TODOS"
-                    else USUARIOS[x]["label"]
-                ),
-            )
-        else:
-            filtro_usuario = login
 
         idx_padrao = (
             meses_disponiveis.index(mes_atual_str)
@@ -225,6 +272,15 @@ def app_principal():
         dia_ger_str = dia_gerenciado.strftime("%Y-%m-%d")
         dia_ger_br = dia_gerenciado.strftime("%d/%m/%Y")
         nome_dia_ger = dias_semana_pt[dia_gerenciado.weekday()]
+
+        st.divider()
+        st.markdown("### ⏱️ Peso do Sábado")
+        peso_sabado = st.select_slider(
+            "Expediente aos sábados:",
+            options=[0.0, 0.25, 0.5, 0.75, 1.0],
+            value=0.5,
+            format_func=lambda v: f"{v:g} dia ({int(v*100)}%)",
+        )
 
         st.divider()
         st.markdown("### 📅 Dias Sem Expediente")
@@ -271,18 +327,21 @@ def app_principal():
                 del st.query_params["user"]
             st.rerun()
 
-    if filtro_usuario == "TODOS":
-        df_v_filtrado = df_v.copy()
-        df_m_filtrado = df_m.copy()
-        nome_visao = "Consolidado Geral"
-    else:
-        df_v_filtrado = df_v[df_v["usuario"] == filtro_usuario].copy()
-        df_m_filtrado = df_m[df_m["usuario"] == filtro_usuario].copy()
-        nome_visao = USUARIOS[filtro_usuario]["nome"]
+    df_v_filtrado = df_v.copy()
+    df_m_filtrado = df_m.copy()
+    nome_visao = "Guilherme"
 
-    dias_uteis_mes, dias_uteis_passados, dias_uteis_restantes, nota_regra = calcular_calendario_comercial(
-        ano_sel, mes_sel_num, hoje_date, folgas_atuais_mes
+    cal_info = calcular_calendario_comercial(
+        ano_sel, mes_sel_num, hoje_date, folgas_atuais_mes, peso_sabado=peso_sabado
     )
+    dias_uteis_mes = cal_info["total_uteis"]
+    dias_uteis_passados = cal_info["passados"]
+    dias_uteis_restantes = cal_info["restantes"]
+    peso_total_mes = cal_info["peso_total_mes"]
+    peso_passado = cal_info["peso_passado"]
+    peso_restante = cal_info["peso_restante"]
+    peso_hoje = cal_info["peso_hoje"]
+    nota_regra = cal_info["nota_regra"]
 
     col_ban_esq, col_ban_dir = st.columns([1.45, 1], vertical_alignment="center")
 
@@ -301,7 +360,7 @@ def app_principal():
                         <span class="badge-workdays">🗓️ {dias_uteis_passados}/{dias_uteis_mes} dias úteis ({dias_uteis_restantes} restantes)</span>
                     </div>
                     <div class="welcome-title">👋 Bem vindo, {info_user['nome']}</div>
-                    <div class="welcome-sub">Visão: <b>{nome_visao}</b> • Dia Gerenciado: <b>{dia_ger_br}</b> • {nota_regra}</div>
+                    <div class="welcome-sub">Painel: <b>{nome_visao}</b> • Dia Gerenciado: <b>{dia_ger_br}</b> • {nota_regra}</div>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -354,14 +413,13 @@ def app_principal():
     excedente_meta = max(0.0, vendido_mes - meta_mes)
     pct_meta = (vendido_mes / meta_mes * 100) if meta_mes > 0 else 0.0
 
-    ritmo_necessario = (
-        (falta_meta / dias_uteis_restantes)
-        if (falta_meta > 0 and dias_uteis_restantes > 0)
-        else 0.0
-    )
-    media_util_atual = (vendido_mes / dias_uteis_passados) if dias_uteis_passados > 0 else 0.0
+    valor_por_peso_restante = (falta_meta / peso_restante) if (falta_meta > 0 and peso_restante > 0) else 0.0
+    ritmo_necessario = valor_por_peso_restante * peso_hoje
+    ritmo_dia_cheio = valor_por_peso_restante
+
+    media_util_atual = (vendido_mes / peso_passado) if peso_passado > 0 else 0.0
     projecao_mes = (
-        media_util_atual * dias_uteis_mes
+        vendido_mes + (media_util_atual * peso_restante)
         if mes_selecionado == mes_atual_str
         else vendido_mes
     )
@@ -398,13 +456,17 @@ def app_principal():
                 unsafe_allow_html=True,
             )
         with hk2:
-            if falta_meta > 0 and dias_uteis_restantes > 0:
+            if falta_meta > 0 and peso_restante > 0:
+                if peso_hoje != 1.0:
+                    sub_ritmo = f"Dia cheio: {formatar_brl(ritmo_dia_cheio)} • Restam <span class='delta-warn'>{peso_restante:g} pts</span>"
+                else:
+                    sub_ritmo = f"Redistribuída • Restam <span class='delta-warn'>{peso_restante:g} pts</span>"
                 st.markdown(
                     f"""
                     <div class="kpi-card kpi-accent-amber">
-                        <div class="kpi-label">Meta Diária Útil</div>
+                        <div class="kpi-label">Meta Ajustada Hoje ({peso_hoje:g}x)</div>
                         <div class="kpi-value">{formatar_brl(ritmo_necessario)}</div>
-                        <div class="kpi-delta">Restam <span class="delta-warn">{dias_uteis_restantes} dia(s) úteis</span></div>
+                        <div class="kpi-delta">{sub_ritmo}</div>
                     </div>
                     """,
                     unsafe_allow_html=True,
@@ -413,7 +475,7 @@ def app_principal():
                 st.markdown(
                     f"""
                     <div class="kpi-card kpi-accent-green">
-                        <div class="kpi-label">Meta Diária Útil</div>
+                        <div class="kpi-label">Meta Mensal</div>
                         <div class="kpi-value">Concluída! 🏆</div>
                         <div class="kpi-delta">Excedente: <span class="delta-pos">+{formatar_brl(excedente_meta)}</span></div>
                     </div>
@@ -428,9 +490,9 @@ def app_principal():
             st.markdown(
                 f"""
                 <div class="kpi-card kpi-accent-blue">
-                    <div class="kpi-label">Média / Dia Útil</div>
+                    <div class="kpi-label">Média / Dia Cheio</div>
                     <div class="kpi-value">{formatar_brl(media_util_atual)}</div>
-                    <div class="kpi-delta">Base: <b>{dias_uteis_passados} dias úteis</b></div>
+                    <div class="kpi-delta">Base: <b>{peso_passado:g} pts</b> ({dias_uteis_passados} dias)</div>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -453,7 +515,7 @@ def app_principal():
             f"""
             <div class="prog-container">
                 <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:#cbd5e1;">
-                    <span>🎯 <b>Termômetro do Dia ({dia_ger_br})</b> vs. Meta Diária Útil</span>
+                    <span>🎯 <b>Termômetro do Dia ({dia_ger_br})</b> vs. Meta Ajustada do Dia</span>
                     <span class="delta-pos">{pct_dia_vs_meta_dia:.1f}%</span>
                 </div>
                 <div class="prog-wrap">
@@ -479,7 +541,7 @@ def app_principal():
         else:
             df_dia_ord = df_dia_ger.iloc[::-1].copy()
             for _, row in df_dia_ord.iterrows():
-                vend_nome = USUARIOS.get(row["usuario"], {}).get("nome", row["usuario"])
+                vend_nome = USUARIOS.get(row["usuario"], {}).get("nome", "Guilherme")
                 hora_txt = row.get("hora", "--:--")
                 reg_id = row["id"]
                 c_item_info, c_item_edit, c_item_del = st.columns([0.74, 0.13, 0.13], vertical_alignment="center")
@@ -608,7 +670,7 @@ def app_principal():
         )
     df_resumo = pd.DataFrame(resumo_mensal)
 
-    col_g_gauge, col_g_part, col_g_mensal = st.columns([1, 1, 1.4], gap="medium")
+    col_g_gauge, col_g_mensal = st.columns([1.05, 1.55], gap="medium")
 
     with col_g_gauge:
         st.markdown('<div class="section-header">🎯 Velocímetro da Meta</div>', unsafe_allow_html=True)
@@ -642,31 +704,6 @@ def app_principal():
             font=dict(color="#e2e8f0"),
         )
         st.plotly_chart(fig_gauge, use_container_width=True)
-
-    with col_g_part:
-        st.markdown('<div class="section-header">👥 Participação da Equipe</div>', unsafe_allow_html=True)
-        df_mes_part = df_v[df_v["ano_mes"] == mes_selecionado].copy()
-        if not df_mes_part.empty:
-            df_part_grp = df_mes_part.groupby("usuario", as_index=False)["valor"].sum()
-            df_part_grp["Nome"] = df_part_grp["usuario"].map(lambda u: USUARIOS.get(u, {}).get("nome", u))
-
-            fig_part = px.pie(
-                df_part_grp,
-                names="Nome",
-                values="valor",
-                hole=0.55,
-                color_discrete_sequence=["#3b82f6", "#e11d48", "#10b981"],
-            )
-            fig_part.update_layout(
-                height=300,
-                margin=dict(l=10, r=10, t=20, b=10),
-                paper_bgcolor="rgba(0,0,0,0)",
-                font=dict(color="#e2e8f0"),
-                legend=dict(orientation="h", yanchor="bottom", y=-0.2, xanchor="center", x=0.5),
-            )
-            st.plotly_chart(fig_part, use_container_width=True)
-        else:
-            st.info("Sem dados no mês para participação.")
 
     with col_g_mensal:
         st.markdown('<div class="section-header">📈 Evolução Mensal</div>', unsafe_allow_html=True)
@@ -721,12 +758,12 @@ def app_principal():
                 labels={"Dia": "Data", "valor": "Vendido (R$)"},
                 color_discrete_sequence=["#3b82f6"],
             )
-            if ritmo_necessario > 0:
+            if ritmo_dia_cheio > 0:
                 fig_dia.add_hline(
-                    y=ritmo_necessario,
+                    y=ritmo_dia_cheio,
                     line_dash="dot",
                     line_color="#f59e0b",
-                    annotation_text="Meta/Dia Útil",
+                    annotation_text="Meta/Dia Cheio",
                     annotation_position="top left",
                 )
             fig_dia.update_layout(
@@ -743,13 +780,12 @@ def app_principal():
     with col_g_sem:
         st.markdown(f'<div class="section-header">📊 Ritmo por Semana — {mes_selecionado}</div>', unsafe_allow_html=True)
         if not df_mes_atual.empty:
-            df_mes_atual["Semana"] = df_mes_atual["data"].dt.day.map(
-                lambda d: f"Semana {(d - 1) // 7 + 1}"
-            )
+            df_mes_atual["NumSemana"] = df_mes_atual["data"].dt.date.map(numero_semana_apos_domingo)
+            df_mes_atual["Semana"] = df_mes_atual["NumSemana"].map(lambda s: f"Semana {s}")
             df_semanal = (
-                df_mes_atual.groupby("Semana", as_index=False)["valor"]
+                df_mes_atual.groupby(["NumSemana", "Semana"], as_index=False)["valor"]
                 .sum()
-                .sort_values("Semana")
+                .sort_values("NumSemana")
             )
             fig_sem = px.bar(
                 df_semanal,
@@ -778,7 +814,7 @@ def app_principal():
         df_exibir = df_v_filtrado.sort_values(["data", "hora"], ascending=[False, False]).copy()
         df_exibir["Data"] = df_exibir["data"].dt.strftime("%d/%m/%Y")
         df_exibir["Hora"] = df_exibir["hora"]
-        df_exibir["Usuário"] = df_exibir["usuario"].map(lambda u: USUARIOS.get(u, {}).get("nome", u))
+        df_exibir["Usuário"] = df_exibir["usuario"].map(lambda u: USUARIOS.get(u, {}).get("nome", "Guilherme"))
         df_exibir["Valor (R$)"] = df_exibir["valor"]
         df_exibir["Observação"] = df_exibir["observacao"]
 
@@ -851,39 +887,33 @@ def app_principal():
                 unsafe_allow_html=True,
             )
 
-        if eh_admin:
-            with st.expander("🎯 Configurar Metas Mensais"):
-                with st.form("form_editar_meta"):
-                    usuario_meta = st.selectbox(
-                        "Usuário:",
-                        options=["guiadm", "samarete"],
-                        format_func=lambda x: USUARIOS[x]["label"],
-                    )
-                    mes_edit = st.selectbox(
-                        "Mês:",
-                        options=meses_disponiveis,
-                        index=meses_disponiveis.index(mes_selecionado) if mes_selecionado in meses_disponiveis else 0,
-                        format_func=lambda ym: f"{NOMES_MESES.get(ym.split('-')[1], ym)}/{ym.split('-')[0]}",
-                    )
-                    valor_atual_meta = df_m[
-                        (df_m["ano_mes"] == mes_edit) & (df_m["usuario"] == usuario_meta)
-                    ]["meta"].sum()
-                    nova_meta = st.number_input(
-                        "Nova Meta (R$):",
-                        min_value=0.0,
-                        value=float(valor_atual_meta),
-                        step=5000.0,
-                        format="%.2f",
-                    )
-                    if st.form_submit_button("Salvar Meta", use_container_width=True):
-                        if salvar_meta_firebase(mes_edit, usuario_meta, nova_meta):
-                            st.success(f"Meta de {mes_edit} atualizada!")
-                            st.rerun()
+        with st.expander("🎯 Configurar Metas Mensais"):
+            with st.form("form_editar_meta"):
+                mes_edit = st.selectbox(
+                    "Mês:",
+                    options=meses_disponiveis,
+                    index=meses_disponiveis.index(mes_selecionado) if mes_selecionado in meses_disponiveis else 0,
+                    format_func=lambda ym: f"{NOMES_MESES.get(ym.split('-')[1], ym)}/{ym.split('-')[0]}",
+                )
+                valor_atual_meta = df_m[
+                    (df_m["ano_mes"] == mes_edit) & (df_m["usuario"] == "guiadm")
+                ]["meta"].sum()
+                nova_meta = st.number_input(
+                    "Nova Meta (R$):",
+                    min_value=0.0,
+                    value=float(valor_atual_meta),
+                    step=5000.0,
+                    format="%.2f",
+                )
+                if st.form_submit_button("Salvar Meta", use_container_width=True):
+                    if salvar_meta_firebase(mes_edit, "guiadm", nova_meta):
+                        st.success(f"Meta de {mes_edit} atualizada!")
+                        st.rerun()
 
         if not df_exibir.empty:
             with st.expander("🗑️ Excluir Lançamento Antigo"):
                 opcoes_del = {
-                    row["id"]: f"{row['Data']} ({row['Hora']}) — {row['Usuário']} — {formatar_brl(row['valor'])}"
+                    row["id"]: f"{row['Data']} ({row['Hora']}) — {formatar_brl(row['valor'])}"
                     for _, row in df_exibir.iterrows()
                 }
                 id_para_excluir = st.selectbox(
