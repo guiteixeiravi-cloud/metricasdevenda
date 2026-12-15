@@ -3765,6 +3765,13 @@
       "usuario": "guiadm",
       "valor": 300.0,
       "observacao": "Lançamento (11:37)"
+    },
+    "venda_20261215_113801_5cabe2": {
+      "data": "2026-12-15",
+      "hora": "11:38",
+      "usuario": "guiadm",
+      "valor": 300.0,
+      "observacao": "Lançamento (11:38)"
     }
   }
 }
