@@ -3758,6 +3758,13 @@
       "usuario": "guiadm",
       "valor": 416.7,
       "observacao": "Lançamento (11:37)"
+    },
+    "venda_20261215_113756_25b06e": {
+      "data": "2026-12-15",
+      "hora": "11:37",
+      "usuario": "guiadm",
+      "valor": 300.0,
+      "observacao": "Lançamento (11:37)"
     }
   }
 }
