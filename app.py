@@ -220,10 +220,6 @@ def app_principal():
     meses_disponiveis = sorted(list(meses_base), reverse=True)
 
     with st.sidebar:
-        if CAMINHO_LOGO:
-            st.image(CAMINHO_LOGO, use_container_width=True)
-            st.divider()
-
         st.markdown(f"### 👤 {info_user['nome']}")
         st.caption("Painel Pessoal • **guiadm**")
 
