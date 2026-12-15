@@ -3891,6 +3891,13 @@
       "usuario": "guiadm",
       "valor": 212.5,
       "observacao": "Lançamento (17:37)"
+    },
+    "venda_20261215_174149_bf3aca": {
+      "data": "2026-12-15",
+      "hora": "17:41",
+      "usuario": "guiadm",
+      "valor": 558.0,
+      "observacao": "Lançamento (17:41)"
     }
   }
 }
