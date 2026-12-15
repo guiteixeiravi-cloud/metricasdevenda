@@ -3723,6 +3723,13 @@
       "usuario": "guiadm",
       "valor": 274.5,
       "observacao": "Lançamento (09:59)"
+    },
+    "venda_20261215_100400_dc5b24": {
+      "data": "2026-12-15",
+      "hora": "10:04",
+      "usuario": "guiadm",
+      "valor": 533.2,
+      "observacao": "Lançamento (10:04)"
     }
   }
 }
