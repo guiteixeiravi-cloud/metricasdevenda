@@ -3898,6 +3898,13 @@
       "usuario": "guiadm",
       "valor": 558.0,
       "observacao": "Lançamento (17:41)"
+    },
+    "venda_20261215_174531_c5bb30": {
+      "data": "2026-12-15",
+      "hora": "17:45",
+      "usuario": "guiadm",
+      "valor": 125.9,
+      "observacao": "Lançamento (17:45)"
     }
   }
 }
