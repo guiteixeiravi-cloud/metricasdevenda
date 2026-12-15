@@ -240,8 +240,8 @@ def app_principal():
         else:
             st.info("🟡 Salvo no JSON local")
 
-        if st.button("🔄 Atualizar Agora", use_container_width=True):
-            st.rerun()
+       if st.button("🔄 Atualizar Agora", use_container_width=True, key="btn_atualizar_agora"):
+    st.rerun()
 
         st.divider()
 
