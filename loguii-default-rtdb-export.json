@@ -3849,6 +3849,13 @@
       "usuario": "guiadm",
       "valor": 161.5,
       "observacao": "Lançamento (17:12)"
+    },
+    "venda_20261215_171636_d64ca3": {
+      "data": "2026-12-15",
+      "hora": "17:16",
+      "usuario": "guiadm",
+      "valor": 219.8,
+      "observacao": "Lançamento (17:16)"
     }
   }
 }
