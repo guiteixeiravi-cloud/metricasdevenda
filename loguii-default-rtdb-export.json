@@ -4059,6 +4059,13 @@
       "usuario": "guiadm",
       "valor": 194.7,
       "observacao": "Lançamento (11:58)"
+    },
+    "venda_20261217_121247_ec19fb": {
+      "data": "2026-12-17",
+      "hora": "12:12",
+      "usuario": "guiadm",
+      "valor": 210.0,
+      "observacao": "Lançamento (12:12)"
     }
   }
 }
