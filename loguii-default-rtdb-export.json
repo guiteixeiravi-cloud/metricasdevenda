@@ -4031,6 +4031,13 @@
       "usuario": "guiadm",
       "valor": 637.3,
       "observacao": "Editado às 07:55"
+    },
+    "venda_20261217_075528_b300cb": {
+      "data": "2026-12-17",
+      "hora": "07:55",
+      "usuario": "guiadm",
+      "valor": 556.1,
+      "observacao": "Lançamento (07:55)"
     }
   }
 }
