@@ -4227,6 +4227,13 @@
       "usuario": "guiadm",
       "valor": 531.9,
       "observacao": "Lançamento (17:20)"
+    },
+    "venda_20261221_173752_cefc44": {
+      "data": "2026-12-21",
+      "hora": "17:37",
+      "usuario": "guiadm",
+      "valor": 127.0,
+      "observacao": "Lançamento (17:37)"
     }
   }
 }
