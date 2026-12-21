@@ -4164,6 +4164,13 @@
       "usuario": "guiadm",
       "valor": 169.47,
       "observacao": "Lançamento retroativo (2026-12-01)"
+    },
+    "venda_20261221_155201_60e550": {
+      "data": "2026-12-21",
+      "hora": "15:52",
+      "usuario": "guiadm",
+      "valor": 88.92,
+      "observacao": "Lançamento (15:52)"
     }
   }
 }
