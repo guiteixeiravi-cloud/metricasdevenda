@@ -4430,6 +4430,13 @@
       "usuario": "guiadm",
       "valor": 250.0,
       "observacao": "Lançamento (12:04)"
+    },
+    "venda_20261223_124356_ada741": {
+      "data": "2026-12-23",
+      "hora": "12:43",
+      "usuario": "guiadm",
+      "valor": 64.9,
+      "observacao": "Lançamento (12:43)"
     }
   }
 }
