@@ -4409,6 +4409,13 @@
       "usuario": "guiadm",
       "valor": 149.95,
       "observacao": "Lançamento (10:32)"
+    },
+    "venda_20261223_120414_3afabc": {
+      "data": "2026-12-23",
+      "hora": "12:04",
+      "usuario": "guiadm",
+      "valor": 135.2,
+      "observacao": "Lançamento (12:04)"
     }
   }
 }
