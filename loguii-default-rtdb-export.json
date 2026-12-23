@@ -4395,6 +4395,13 @@
       "usuario": "guiadm",
       "valor": 124.2,
       "observacao": "Lançamento (10:04)"
+    },
+    "venda_20261223_100436_bc20af": {
+      "data": "2026-12-23",
+      "hora": "10:04",
+      "usuario": "guiadm",
+      "valor": 17.4,
+      "observacao": "Lançamento (10:04)"
     }
   }
 }
