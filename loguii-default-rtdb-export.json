@@ -4458,6 +4458,13 @@
       "usuario": "guiadm",
       "valor": 575.8,
       "observacao": "Lançamento (08:53)"
+    },
+    "venda_20261228_090052_068810": {
+      "data": "2026-12-28",
+      "hora": "09:00",
+      "usuario": "guiadm",
+      "valor": 204.8,
+      "observacao": "Lançamento (09:00)"
     }
   }
 }
