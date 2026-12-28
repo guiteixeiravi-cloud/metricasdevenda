@@ -4514,6 +4514,13 @@
       "usuario": "guiadm",
       "valor": 225.4,
       "observacao": "Lançamento (11:18)"
+    },
+    "venda_20261228_112344_ec136b": {
+      "data": "2026-12-28",
+      "hora": "11:23",
+      "usuario": "guiadm",
+      "valor": 388.0,
+      "observacao": "Lançamento (11:23)"
     }
   }
 }
