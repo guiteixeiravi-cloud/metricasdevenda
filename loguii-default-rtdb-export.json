@@ -4633,6 +4633,13 @@
       "usuario": "guiadm",
       "valor": 1198.5,
       "observacao": "Editado às 12:41"
+    },
+    "venda_20261229_124424_a31941": {
+      "data": "2026-12-29",
+      "hora": "12:44",
+      "usuario": "guiadm",
+      "valor": 23.5,
+      "observacao": "Lançamento (12:44)"
     }
   }
 }
